@@ -1,0 +1,12 @@
+Candidate window-level model features (review before training):
+vibration_rms
+vibration_peak_abs
+vibration_crest_factor
+vibration_dominant_frequency_hz
+vibration_band_power_0_4000_hz
+vibration_band_power_4000_8000_hz
+vibration_band_power_8000_16000_hz
+vibration_band_power_16000_25600_hz
+
+Excluded as redundant: vibration_std (equivalent to vibration_rms for the current mean-centred calculation).
+Recording-level Excel measurements are separate metadata/features; they are repeated across windows and must not be used to split rows randomly between train and test.

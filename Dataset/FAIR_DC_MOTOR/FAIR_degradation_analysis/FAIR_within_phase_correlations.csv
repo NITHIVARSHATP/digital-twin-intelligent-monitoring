@@ -1,0 +1,21 @@
+phase,feature,pearson_r,recordings
+01-Start 3V,current_mean,-0.5974496902827758,161
+01-Start 3V,voltage_mean,-0.23130959478508656,161
+01-Start 3V,rpm,-0.4019641653931506,161
+01-Start 3V,motor_temp,0.6722019501165684,161
+01-Start 3V,ambient_temp,0.6478885692125509,161
+02-Change 5V,current_mean,0.73881173249032,66
+02-Change 5V,voltage_mean,0.7742102068670761,66
+02-Change 5V,rpm,0.16562416588999843,66
+02-Change 5V,motor_temp,0.14334477538099635,66
+02-Change 5V,ambient_temp,0.1917763896150286,66
+03-Re_start 3V,current_mean,0.8163363861165112,39
+03-Re_start 3V,voltage_mean,0.6388792938792371,39
+03-Re_start 3V,rpm,0.7977401847157871,39
+03-Re_start 3V,motor_temp,-0.14921652418884468,39
+03-Re_start 3V,ambient_temp,-0.15171573782396117,39
+04-Change 5V,current_mean,0.4480608988533582,9
+04-Change 5V,voltage_mean,-0.7026772333770406,9
+04-Change 5V,rpm,0.06435278042390082,9
+04-Change 5V,motor_temp,0.41734264989459424,9
+04-Change 5V,ambient_temp,0.47197910532197235,9

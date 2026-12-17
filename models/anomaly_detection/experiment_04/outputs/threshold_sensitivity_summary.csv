@@ -1,0 +1,16 @@
+calibration_percentile,dataset,phase,total_windows,anomalous_windows,reference_like_windows,mean_score,anomaly_percentage
+1,chronological_test,04-Change 5V,1520,1520,0,-0.2280525670451429,100.0
+1,other_training_phases,02-Change 5V,1800,1797,3,-0.216898258157484,99.83333333333333
+1,other_training_phases,03-Re_start 3V,780,780,0,-0.1538343088614312,100.0
+1,other_training_phases,04-Change 5V,220,220,0,-0.21948152058223558,100.0
+1,reference_validation,01-Start 3V,660,7,653,0.045565055777158525,1.0606060606060608
+5,chronological_test,04-Change 5V,1520,1520,0,-0.2280525670451429,100.0
+5,other_training_phases,02-Change 5V,1800,1800,0,-0.216898258157484,100.0
+5,other_training_phases,03-Re_start 3V,780,780,0,-0.1538343088614312,100.0
+5,other_training_phases,04-Change 5V,220,220,0,-0.21948152058223558,100.0
+5,reference_validation,01-Start 3V,660,33,627,0.045565055777158525,5.0
+10,chronological_test,04-Change 5V,1520,1520,0,-0.2280525670451429,100.0
+10,other_training_phases,02-Change 5V,1800,1800,0,-0.216898258157484,100.0
+10,other_training_phases,03-Re_start 3V,780,780,0,-0.1538343088614312,100.0
+10,other_training_phases,04-Change 5V,220,220,0,-0.21948152058223558,100.0
+10,reference_validation,01-Start 3V,660,66,594,0.045565055777158525,10.0

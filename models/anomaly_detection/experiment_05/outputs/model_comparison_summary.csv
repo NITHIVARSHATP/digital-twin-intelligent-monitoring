@@ -1,0 +1,16 @@
+phase,total_windows,anomalous_windows,reference_like_windows,mean_score,anomaly_percentage,model,dataset
+01-Start 3V,660,33,627,0.04556505577715857,5.0,Isolation Forest,reference_validation
+02-Change 5V,1800,1800,0,-0.21689825815748406,100.0,Isolation Forest,other_training_phases
+03-Re_start 3V,780,780,0,-0.15383430886143126,100.0,Isolation Forest,other_training_phases
+04-Change 5V,220,220,0,-0.2194815205822356,100.0,Isolation Forest,other_training_phases
+04-Change 5V,1520,1520,0,-0.22805256704514296,100.0,Isolation Forest,chronological_test
+01-Start 3V,660,33,627,1.8660948739769776,5.0,One-Class SVM,reference_validation
+02-Change 5V,1800,1800,0,-10.738861994932913,100.0,One-Class SVM,other_training_phases
+03-Re_start 3V,780,780,0,-10.383582299608593,100.0,One-Class SVM,other_training_phases
+04-Change 5V,220,220,0,-10.738861994932913,100.0,One-Class SVM,other_training_phases
+04-Change 5V,1520,1520,0,-10.738861994932913,100.0,One-Class SVM,chronological_test
+01-Start 3V,660,33,627,0.2754654978024829,5.0,Local Outlier Factor,reference_validation
+02-Change 5V,1800,1800,0,-181.66552051582377,100.0,Local Outlier Factor,other_training_phases
+03-Re_start 3V,780,780,0,-5.3560986828361585,100.0,Local Outlier Factor,other_training_phases
+04-Change 5V,220,220,0,-540.8630637829679,100.0,Local Outlier Factor,other_training_phases
+04-Change 5V,1520,1520,0,-1056.8551857529146,100.0,Local Outlier Factor,chronological_test

@@ -1,0 +1,144 @@
+/**
+ * Polls the Phase 9 FastAPI backend for stream discovery, lifecycle, and
+ * latest assessment without inferring PAUSED from unchanged telemetry.
+ */
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { MotorApiClient, MotorApiError, defaultMotorApi } from "../services/motorApi";
+import type {
+  AssessmentResponse,
+  SessionStateResponse,
+  StreamLifecycleState,
+} from "../types/motorTwin";
+
+export interface UseMotorStreamResult {
+  lifecycleState: StreamLifecycleState;
+  streams: SessionStateResponse[];
+  selectedStream: SessionStateResponse | null;
+  assessment: AssessmentResponse | null;
+  errorMessage: string | null;
+  lastUpdatedAtMs: number | null;
+  visualAnimationPaused: boolean;
+  setVisualAnimationPaused: (paused: boolean) => void;
+  refreshNow: () => Promise<void>;
+}
+
+export function useMotorStream(
+  streamId: string | null,
+  apiClient: MotorApiClient = defaultMotorApi,
+  pollIntervalMs = 250,
+  staleThresholdMs = 3000,
+): UseMotorStreamResult {
+  const [lifecycleState, setLifecycleState] = useState<StreamLifecycleState>("INITIAL_LOADING");
+  const [streams, setStreams] = useState<SessionStateResponse[]>([]);
+  const [selectedStream, setSelectedStream] = useState<SessionStateResponse | null>(null);
+  const [assessment, setAssessment] = useState<AssessmentResponse | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [lastUpdatedAtMs, setLastUpdatedAtMs] = useState<number | null>(null);
+  const [visualAnimationPaused, setVisualAnimationPaused] = useState<boolean>(false);
+
+  const lastWindowCountRef = useRef<number>(0);
+  const lastAdvanceAtRef = useRef<number>(Date.now());
+  const hadNonZeroWindowsRef = useRef<boolean>(false);
+
+  const poll = useCallback(async () => {
+    try {
+      const readiness = await apiClient.getReady();
+      if (!readiness.ready) {
+        setLifecycleState("BACKEND_UNAVAILABLE");
+        setErrorMessage(readiness.detail || "Assessment model is not ready.");
+        return;
+      }
+
+      const streamList = await apiClient.listStreams();
+      setStreams(streamList);
+
+      if (!streamId) {
+        setSelectedStream(null);
+        setAssessment(null);
+        setErrorMessage(null);
+        setLifecycleState("NO_STREAM_SELECTED");
+        return;
+      }
+
+      const streamMeta = await apiClient.getStream(streamId);
+      setSelectedStream(streamMeta);
+
+      if (streamMeta.windows_processed > 0) {
+        hadNonZeroWindowsRef.current = true;
+      }
+
+      if (streamMeta.windows_processed === 0) {
+        setAssessment(null);
+        setErrorMessage(null);
+        setLifecycleState(
+          streamMeta.status === "closed"
+            ? "STREAM_CLOSED"
+            : hadNonZeroWindowsRef.current
+              ? "STREAM_RESET"
+              : "STREAM_EMPTY",
+        );
+        lastWindowCountRef.current = 0;
+        return;
+      }
+
+      const statusRes = await apiClient.getMotorStatus(streamId);
+      setAssessment(statusRes.assessment);
+      setErrorMessage(null);
+
+      const now = Date.now();
+      if (streamMeta.windows_processed !== lastWindowCountRef.current) {
+        lastWindowCountRef.current = streamMeta.windows_processed;
+        lastAdvanceAtRef.current = now;
+        setLastUpdatedAtMs(now);
+      }
+
+      if (statusRes.stream_status === "closed" || streamMeta.status === "closed") {
+        setLifecycleState("STREAM_CLOSED");
+      } else if (now - lastAdvanceAtRef.current > staleThresholdMs) {
+        setLifecycleState("STREAM_ACTIVE_STALE");
+      } else {
+        setLifecycleState("STREAM_ACTIVE_RECEIVING");
+      }
+    } catch (err) {
+      if (err instanceof MotorApiError) {
+        if (err.statusCode === null || err.statusCode === 503) {
+          setLifecycleState("BACKEND_UNAVAILABLE");
+        } else if (err.statusCode === 422) {
+          setLifecycleState("INVALID_DATA");
+        } else if (err.statusCode === 404) {
+          setLifecycleState(streamId ? "STREAM_EMPTY" : "NO_STREAM_SELECTED");
+        } else {
+          setLifecycleState("ASSESSMENT_ERROR");
+        }
+        setErrorMessage(err.message);
+      } else {
+        setLifecycleState("BACKEND_UNAVAILABLE");
+        setErrorMessage("Unexpected error polling backend.");
+      }
+    }
+  }, [apiClient, staleThresholdMs, streamId]);
+
+  useEffect(() => {
+    lastWindowCountRef.current = 0;
+    lastAdvanceAtRef.current = Date.now();
+    hadNonZeroWindowsRef.current = false;
+    void poll();
+    const timer = window.setInterval(() => {
+      void poll();
+    }, pollIntervalMs);
+    return () => window.clearInterval(timer);
+  }, [poll, pollIntervalMs]);
+
+  return {
+    lifecycleState,
+    streams,
+    selectedStream,
+    assessment,
+    errorMessage,
+    lastUpdatedAtMs,
+    visualAnimationPaused,
+    setVisualAnimationPaused,
+    refreshNow: poll,
+  };
+}

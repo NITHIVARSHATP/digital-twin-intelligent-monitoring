@@ -1,0 +1,6 @@
+dataset,phase,total_windows,reference_like,anomalous,mean_normality_score,anomaly_percentage
+chronological_test,04-Change 5V,1520,0,1520,-0.23336279205539934,100.0
+chronological_train,01-Start 3V,3220,2826,394,0.045983954499967256,12.236024844720497
+chronological_train,02-Change 5V,1800,0,1800,-0.2206368906292886,100.0
+chronological_train,03-Re_start 3V,780,0,780,-0.16461415471834515,100.0
+chronological_train,04-Change 5V,220,0,220,-0.22390134521036006,100.0

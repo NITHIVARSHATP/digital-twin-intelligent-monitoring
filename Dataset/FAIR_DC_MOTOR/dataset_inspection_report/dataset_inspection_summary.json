@@ -1,0 +1,165 @@
+{
+  "excel_file": "C:\\Users\\NITHISHVARAN T P\\OneDrive\\Pictures\\Screenshots\\filez\\FINAL_YEAR_PROJ\\Project\\Digital_Twin\\digital-twin-intelligent-monitoring\\Dataset\\FAIR_DC_MOTOR\\open_DC_motor-processing data.xlsx",
+  "excel_shape": [
+    377,
+    51
+  ],
+  "excel_columns": [
+    "File",
+    "Date",
+    "speed_rpm",
+    "speed_Hz",
+    "Current",
+    "Voltage",
+    "temp_mot",
+    "temp_amb",
+    "1x[Vibration]",
+    "2x[Vibration]",
+    "3x[Vibration]",
+    "4x[Vibration]",
+    "5x[Vibration]",
+    "6x[Vibration]",
+    "7x[Vibration]",
+    "8x[Vibration]",
+    "9x[Vibration]",
+    "10x[Vibration]",
+    "1x[Current]",
+    "2x[Current]",
+    "3x[Current]",
+    "4x[Current]",
+    "5x[Current]",
+    "6x[Current]",
+    "7x[Current]",
+    "8x[Current]",
+    "9x[Current]",
+    "10x[Current]",
+    "1x[Voltage]",
+    "2x[Voltage]",
+    "3x[Voltage]",
+    "4x[Voltage]",
+    "5x[Voltage]",
+    "6x[Voltage]",
+    "7x[Voltage]",
+    "8x[Voltage]",
+    "9x[Voltage]",
+    "10x[Voltage]",
+    "0-4k_Hz[Vibration]",
+    "4k-8k_Hz[Vibration]",
+    "8k-16kHz[Vibration]",
+    "16k-26kHz[Vibration]",
+    "0-4k_Hz[Current]",
+    "4k-8k_Hz[Current]",
+    "8k-16kHz[Current]",
+    "16k-26kHz[Current]",
+    "0-4k_Hz[Voltage]",
+    "4k-8k_Hz[Voltage]",
+    "8k-16kHz[Voltage]",
+    "16k-26kHz[Voltage]",
+    "matched_phase_folder"
+  ],
+  "excel_duplicate_filenames": 0,
+  "excel_missing_cells": 0,
+  "excel_unique_filenames": 377,
+  "hdf5_total": 377,
+  "phase_folder_counts": {
+    "01-Start 3V": 161,
+    "02-Change 5V": 90,
+    "03-Re_start 3V": 39,
+    "04-Change 5V": 87
+  },
+  "excel_rows_matched_to_hdf5": 377,
+  "excel_rows_unmatched": 0,
+  "hdf5_files_unmatched": 0,
+  "excel_only_filenames": [],
+  "hdf5_only_filenames": [],
+  "sample_hdf5_inspection": {
+    "01-Start 3V": {
+      "file": "MOTOR-DC_2020_12_02_17_25_04_Analogico.hdf5",
+      "dataset_names": [
+        "open_DC_motor"
+      ],
+      "datasets": [
+        {
+          "name": "open_DC_motor",
+          "shape": [
+            102413,
+            3
+          ],
+          "dtype": "float64"
+        }
+      ],
+      "attributes": {
+        "open_DC_motor": {
+          "attribute_read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+        }
+      },
+      "root_attributes": {}
+    },
+    "02-Change 5V": {
+      "file": "MOTOR-DC_2020_12_02_17_36_52_Analogico.hdf5",
+      "dataset_names": [
+        "open_DC_motor"
+      ],
+      "datasets": [
+        {
+          "name": "open_DC_motor",
+          "shape": [
+            103637,
+            3
+          ],
+          "dtype": "float64"
+        }
+      ],
+      "attributes": {
+        "open_DC_motor": {
+          "attribute_read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+        }
+      },
+      "root_attributes": {}
+    },
+    "03-Re_start 3V": {
+      "file": "MOTOR-DC_2020_12_02_17_51_24_Analogico.hdf5",
+      "dataset_names": [
+        "open_DC_motor"
+      ],
+      "datasets": [
+        {
+          "name": "open_DC_motor",
+          "shape": [
+            103742,
+            3
+          ],
+          "dtype": "float64"
+        }
+      ],
+      "attributes": {
+        "open_DC_motor": {
+          "attribute_read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+        }
+      },
+      "root_attributes": {}
+    },
+    "04-Change 5V": {
+      "file": "MOTOR-DC_2020_12_02_17_54_16_Analogico.hdf5",
+      "dataset_names": [
+        "open_DC_motor"
+      ],
+      "datasets": [
+        {
+          "name": "open_DC_motor",
+          "shape": [
+            104696,
+            3
+          ],
+          "dtype": "float64"
+        }
+      ],
+      "attributes": {
+        "open_DC_motor": {
+          "attribute_read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+        }
+      },
+      "root_attributes": {}
+    }
+  }
+}

@@ -1,0 +1,5 @@
+phase,windows,recordings,anomaly_rate,median_anomaly_score,p95_anomaly_score,interpretation
+01-Start 3V,3220,161,0.27298136645962734,-0.0731160443092208,0.126439361476604,"Training baseline; in-sample score, not an unbiased performance estimate."
+02-Change 5V,1196,66,1.0,0.17917227198325858,0.2082549341375991,Different operating regime / history; anomaly response is not proof of fault.
+03-Re_start 3V,780,39,1.0,0.18823646737876376,0.19914635346003506,Different operating regime / history; anomaly response is not proof of fault.
+04-Change 5V,96,9,1.0,0.17444305323064402,0.20910465222839358,Different operating regime / history; anomaly response is not proof of fault.

@@ -1,0 +1,330 @@
+{
+  "purpose": "Validate HDF5 metadata decoding and raw-signal feature calculations on one file per phase.",
+  "warning": "Signal values and FFT amplitudes remain in stored raw scale until sensor calibration and units are verified.",
+  "records": [
+    {
+      "phase": "01-Start 3V",
+      "file": "MOTOR-DC_2020_12_02_17_25_04_Analogico.hdf5",
+      "root_attributes": {},
+      "datasets": {
+        "open_DC_motor": {
+          "shape": [
+            102413,
+            3
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "Backup2": [],
+            "Channels": [
+              "Vibration",
+              "Current",
+              "Voltage"
+            ],
+            "Conversion constants": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Current-Voltage-temp_mot-temp_amb": [
+              1.6093382200000002,
+              2.9681870830000006,
+              26.093293492185605,
+              21.739496017054417
+            ],
+            "Frequency per channel": 51200.0,
+            "Precision bits": 0,
+            "Remark": "Open DC Motor data. New motor. Stress test starting at 3V and rising after warm-up to 7V",
+            "Samples per channel": 102413,
+            "Type": "DIALAB2",
+            "channel limits": {
+              "read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+            },
+            "timestamp": 3689771103.6046095
+          },
+          "signal_features": {
+            "Vibration": {
+              "sample_count": 102413,
+              "mean": 0.013028441632420331,
+              "std": 0.8506133953260102,
+              "rms_total": 0.8507090123216474,
+              "rms_ac": 0.8506092424573716,
+              "peak_abs_ac": 3.4266766986058355,
+              "crest_factor": 4.028496902651001,
+              "kurtosis_pearson": 3.5723825942578586,
+              "dominant_frequency_hz": 924.8825832657963,
+              "dominant_fft_amplitude_raw_scale": 0.2016567810752156
+            },
+            "Current": {
+              "sample_count": 102413,
+              "mean": 1.6253649457076738,
+              "std": 0.19793871022939263,
+              "rms_total": 1.6373730659738401,
+              "rms_ac": 0.19793774385210938,
+              "peak_abs_ac": 2.788149715707674,
+              "crest_factor": 14.085993209010505,
+              "kurtosis_pearson": 13.508689891911358,
+              "dominant_frequency_hz": 792.3994024196146,
+              "dominant_fft_amplitude_raw_scale": 0.1553829676298265
+            },
+            "Voltage": {
+              "sample_count": 102413,
+              "mean": 2.967154199236904,
+              "std": 0.05952360290161073,
+              "rms_total": 2.967751180061392,
+              "rms_ac": 0.05952331229520234,
+              "peak_abs_ac": 2.244803253763097,
+              "crest_factor": 37.713009696606406,
+              "kurtosis_pearson": 926.0297825522899,
+              "dominant_frequency_hz": 792.3994024196146,
+              "dominant_fft_amplitude_raw_scale": 0.011898671643395902
+            }
+          },
+          "sampling_frequency_hz_used": 51200.0
+        }
+      }
+    },
+    {
+      "phase": "02-Change 5V",
+      "file": "MOTOR-DC_2020_12_02_17_36_52_Analogico.hdf5",
+      "root_attributes": {},
+      "datasets": {
+        "open_DC_motor": {
+          "shape": [
+            103637,
+            3
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "Backup2": [],
+            "Channels": [
+              "Vibration",
+              "Current",
+              "Voltage"
+            ],
+            "Conversion constants": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Current-Voltage-temp_mot-temp_amb": [
+              2.2840685,
+              4.2698392830000005,
+              37.27819319426214,
+              21.89591188842563
+            ],
+            "Frequency per channel": 51200.0,
+            "Precision bits": 0,
+            "Remark": "Open DC Motor data. New motor. Stress test starting at 3V and rising after warm-up to 7V",
+            "Samples per channel": 103637,
+            "Type": "DIALAB2",
+            "channel limits": {
+              "read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+            },
+            "timestamp": 3689771812.021542
+          },
+          "signal_features": {
+            "Vibration": {
+              "sample_count": 103637,
+              "mean": 0.0019121172254021053,
+              "std": 1.308349372664622,
+              "rms_total": 1.3083444577360706,
+              "rms_ac": 1.3083430604762685,
+              "peak_abs_ac": 5.062054544178367,
+              "crest_factor": 3.869057510295241,
+              "kurtosis_pearson": 3.2080998592516807,
+              "dominant_frequency_hz": 909.0189797080192,
+              "dominant_fft_amplitude_raw_scale": 0.08780979347716467
+            },
+            "Current": {
+              "sample_count": 103637,
+              "mean": 2.038239916093094,
+              "std": 0.27934180621414534,
+              "rms_total": 2.057292649896931,
+              "rms_ac": 0.279340458517473,
+              "peak_abs_ac": 7.553284823906907,
+              "crest_factor": 27.03970940691515,
+              "kurtosis_pearson": 30.429137033454,
+              "dominant_frequency_hz": 909.5130117622083,
+              "dominant_fft_amplitude_raw_scale": 0.057692734281489404
+            },
+            "Voltage": {
+              "sample_count": 103637,
+              "mean": 3.6644215907340625,
+              "std": 0.15408977694997936,
+              "rms_total": 3.667659884026104,
+              "rms_ac": 0.1540890335371603,
+              "peak_abs_ac": 2.5661103022659386,
+              "crest_factor": 16.653425901636876,
+              "kurtosis_pearson": 38.403109313236136,
+              "dominant_frequency_hz": 0.49403205418914087,
+              "dominant_fft_amplitude_raw_scale": 0.07637011520511136
+            }
+          },
+          "sampling_frequency_hz_used": 51200.0
+        }
+      }
+    },
+    {
+      "phase": "03-Re_start 3V",
+      "file": "MOTOR-DC_2020_12_02_17_51_24_Analogico.hdf5",
+      "root_attributes": {},
+      "datasets": {
+        "open_DC_motor": {
+          "shape": [
+            103742,
+            3
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "Backup2": [],
+            "Channels": [
+              "Vibration",
+              "Current",
+              "Voltage"
+            ],
+            "Conversion constants": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Current-Voltage-temp_mot-temp_amb": [
+              1.2687903900000002,
+              2.398872213,
+              44.0966749615517,
+              22.065491606816796
+            ],
+            "Frequency per channel": 51200.0,
+            "Precision bits": 0,
+            "Remark": "Open DC Motor data. New motor. Stress test starting at 3V and rising after warm-up to 7V",
+            "Samples per channel": 103742,
+            "Type": "DIALAB2",
+            "channel limits": {
+              "read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+            },
+            "timestamp": 3689772684.428502
+          },
+          "signal_features": {
+            "Vibration": {
+              "sample_count": 103742,
+              "mean": 0.06092421419947724,
+              "std": 1.018339966410762,
+              "rms_total": 1.0201558954183443,
+              "rms_ac": 1.0183350583579942,
+              "peak_abs_ac": 4.796110858862054,
+              "crest_factor": 4.709757186004675,
+              "kurtosis_pearson": 3.224214344517092,
+              "dominant_frequency_hz": 12052.052206435194,
+              "dominant_fft_amplitude_raw_scale": 0.05591353429482681
+            },
+            "Current": {
+              "sample_count": 103742,
+              "mean": 1.0666261617225423,
+              "std": 0.15343405191610687,
+              "rms_total": 1.0776052849860829,
+              "rms_ac": 0.1534333124160892,
+              "peak_abs_ac": 3.1397870982774583,
+              "crest_factor": 20.46352939160177,
+              "kurtosis_pearson": 18.070618338830194,
+              "dominant_frequency_hz": 0.49353203138555257,
+              "dominant_fft_amplitude_raw_scale": 0.11788933724363955
+            },
+            "Voltage": {
+              "sample_count": 103742,
+              "mean": 2.0236725371020032,
+              "std": 0.18638797535629403,
+              "rms_total": 2.032237850229269,
+              "rms_ac": 0.1863870770295579,
+              "peak_abs_ac": 2.2322656058979975,
+              "crest_factor": 11.976504173323118,
+              "kurtosis_pearson": 5.7802098124017816,
+              "dominant_frequency_hz": 0.49353203138555257,
+              "dominant_fft_amplitude_raw_scale": 0.18665944951209573
+            }
+          },
+          "sampling_frequency_hz_used": 51200.0
+        }
+      }
+    },
+    {
+      "phase": "04-Change 5V",
+      "file": "MOTOR-DC_2020_12_02_17_54_16_Analogico.hdf5",
+      "root_attributes": {},
+      "datasets": {
+        "open_DC_motor": {
+          "shape": [
+            104696,
+            3
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "Backup2": [],
+            "Channels": [
+              "Vibration",
+              "Current",
+              "Voltage"
+            ],
+            "Conversion constants": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Current-Voltage-temp_mot-temp_amb": [
+              2.2649723600000002,
+              4.853371228,
+              37.55200448362856,
+              22.17403671631861
+            ],
+            "Frequency per channel": 51200.0,
+            "Precision bits": 0,
+            "Remark": "Open DC Motor data. New motor. Stress test starting at 3V and rising after warm-up to 7V",
+            "Samples per channel": 104696,
+            "Type": "DIALAB2",
+            "channel limits": {
+              "read_error": "'utf-8' codec can't decode byte 0xed in position 1: invalid continuation byte"
+            },
+            "timestamp": 3689772856.4364824
+          },
+          "signal_features": {
+            "Vibration": {
+              "sample_count": 104696,
+              "mean": 0.664200444601142,
+              "std": 5.848408870909598,
+              "rms_total": 5.885976712048567,
+              "rms_ac": 5.848380940411603,
+              "peak_abs_ac": 52.96367138308785,
+              "crest_factor": 9.056125434154827,
+              "kurtosis_pearson": 16.517680478566817,
+              "dominant_frequency_hz": 0.9780698402995338,
+              "dominant_fft_amplitude_raw_scale": 3.461427172771046
+            },
+            "Current": {
+              "sample_count": 104696,
+              "mean": 2.7685896118335944,
+              "std": 0.4826683086783686,
+              "rms_total": 2.8103478271849878,
+              "rms_ac": 0.48266600357854994,
+              "peak_abs_ac": 7.688626808166406,
+              "crest_factor": 15.929497315248856,
+              "kurtosis_pearson": 15.083490096973586,
+              "dominant_frequency_hz": 0.4890349201497669,
+              "dominant_fft_amplitude_raw_scale": 0.16600513661524532
+            },
+            "Voltage": {
+              "sample_count": 104696,
+              "mean": 4.820815329685453,
+              "std": 0.17863848410411823,
+              "rms_total": 4.824123945975037,
+              "rms_ac": 0.17863763097262,
+              "peak_abs_ac": 3.0664505166854523,
+              "crest_factor": 17.165758972449936,
+              "kurtosis_pearson": 49.35993209316612,
+              "dominant_frequency_hz": 0.4890349201497669,
+              "dominant_fft_amplitude_raw_scale": 0.1353388016034954
+            }
+          },
+          "sampling_frequency_hz_used": 51200.0
+        }
+      }
+    }
+  ]
+}

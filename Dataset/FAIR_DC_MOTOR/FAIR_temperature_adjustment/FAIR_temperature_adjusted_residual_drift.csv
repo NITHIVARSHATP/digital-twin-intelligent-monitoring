@@ -1,0 +1,3 @@
+model,residual_spearman_vs_recording_order,residual_median,residual_mad
+temperature_only,0.25190073613986663,-0.009640255808303522,0.05139011772533353
+temperature_plus_operating_context,0.16189901081205432,0.0023876783286078673,0.05375236952527329

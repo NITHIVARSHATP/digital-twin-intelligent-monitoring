@@ -1,0 +1,201 @@
+scope,vibration_feature,operating_feature,pearson_r,spearman_rho
+ALL,vibration_rms_mean,speed_rpm_mean,0.6845891551589627,0.7277076678027437
+ALL,vibration_rms_mean,Current_mean,0.5613530929305531,0.7186314305868231
+ALL,vibration_rms_mean,Voltage_mean,0.6987939233500766,0.7551382841536458
+ALL,vibration_rms_mean,temp_mot_mean,0.6414172902068851,0.8513605698125141
+ALL,vibration_rms_mean,temp_amb_mean,0.752116660514605,0.867960542758782
+ALL,vibration_peak_abs_mean,speed_rpm_mean,0.6958307358969908,0.7226134805432953
+ALL,vibration_peak_abs_mean,Current_mean,0.5917931686268958,0.7124158419188126
+ALL,vibration_peak_abs_mean,Voltage_mean,0.7218741370933429,0.7597812456965983
+ALL,vibration_peak_abs_mean,temp_mot_mean,0.7155564852447692,0.8421784256340382
+ALL,vibration_peak_abs_mean,temp_amb_mean,0.751209794417302,0.8566546358182456
+ALL,vibration_crest_factor_mean,speed_rpm_mean,0.22817697634176876,0.061823611092682376
+ALL,vibration_crest_factor_mean,Current_mean,0.24575274101080094,0.13233435852119754
+ALL,vibration_crest_factor_mean,Voltage_mean,0.2663059027847009,0.060869233666598015
+ALL,vibration_crest_factor_mean,temp_mot_mean,0.42482856677335323,0.22451619058368877
+ALL,vibration_crest_factor_mean,temp_amb_mean,0.2743175892341802,0.2912381292792151
+ALL,vibration_dominant_frequency_hz_mean,speed_rpm_mean,-0.9016521581440847,-0.6871629812475003
+ALL,vibration_dominant_frequency_hz_mean,Current_mean,-0.7546095922196974,-0.7114948463183166
+ALL,vibration_dominant_frequency_hz_mean,Voltage_mean,-0.8943612928506988,-0.7694077539861099
+ALL,vibration_dominant_frequency_hz_mean,temp_mot_mean,-0.8048767817622685,-0.8185336262712478
+ALL,vibration_dominant_frequency_hz_mean,temp_amb_mean,-0.7064935423058687,-0.7058174182922341
+ALL,vibration_band_power_0_4000_hz_mean,speed_rpm_mean,0.5334844399550631,0.7247852819610299
+ALL,vibration_band_power_0_4000_hz_mean,Current_mean,0.42341226075779576,0.7323737637719033
+ALL,vibration_band_power_0_4000_hz_mean,Voltage_mean,0.5367201435074198,0.7353417299193393
+ALL,vibration_band_power_0_4000_hz_mean,temp_mot_mean,0.4989923794966659,0.8038895562740025
+ALL,vibration_band_power_0_4000_hz_mean,temp_amb_mean,0.6461994850325922,0.8213065160974187
+ALL,vibration_band_power_4000_8000_hz_mean,speed_rpm_mean,0.5548236945161705,0.7492671220003254
+ALL,vibration_band_power_4000_8000_hz_mean,Current_mean,0.4427744433075736,0.711819108677747
+ALL,vibration_band_power_4000_8000_hz_mean,Voltage_mean,0.5561770457475586,0.765048934887047
+ALL,vibration_band_power_4000_8000_hz_mean,temp_mot_mean,0.5127238630313348,0.8290755058913535
+ALL,vibration_band_power_4000_8000_hz_mean,temp_amb_mean,0.6495185082397947,0.8576360054716622
+ALL,vibration_band_power_8000_16000_hz_mean,speed_rpm_mean,0.5642408738795343,0.40231907407691025
+ALL,vibration_band_power_8000_16000_hz_mean,Current_mean,0.4582556485856652,0.46032264245408483
+ALL,vibration_band_power_8000_16000_hz_mean,Voltage_mean,0.5867595121052912,0.46786602656666265
+ALL,vibration_band_power_8000_16000_hz_mean,temp_mot_mean,0.5620648582068953,0.6974194591582706
+ALL,vibration_band_power_8000_16000_hz_mean,temp_amb_mean,0.7158670826956872,0.813827547686682
+ALL,vibration_band_power_16000_26000_hz_mean,speed_rpm_mean,0.6409057825746753,0.7134112908702867
+ALL,vibration_band_power_16000_26000_hz_mean,Current_mean,0.5417239713645591,0.6797071561900121
+ALL,vibration_band_power_16000_26000_hz_mean,Voltage_mean,0.6752568477397453,0.7532142708108821
+ALL,vibration_band_power_16000_26000_hz_mean,temp_mot_mean,0.665327609308415,0.8586453694670863
+ALL,vibration_band_power_16000_26000_hz_mean,temp_amb_mean,0.7244339259201977,0.8436838493698362
+01-Start 3V,vibration_rms_mean,speed_rpm_mean,-0.40196416539315066,-0.37323090615217813
+01-Start 3V,vibration_rms_mean,Current_mean,0.029621862394705982,0.03532680790661707
+01-Start 3V,vibration_rms_mean,Voltage_mean,0.019049851365243266,-0.1367706949149429
+01-Start 3V,vibration_rms_mean,temp_mot_mean,0.6722019501165684,0.7964659535311711
+01-Start 3V,vibration_rms_mean,temp_amb_mean,0.647888569212551,0.6531976075454338
+01-Start 3V,vibration_peak_abs_mean,speed_rpm_mean,-0.3138848397147588,-0.24798333904907074
+01-Start 3V,vibration_peak_abs_mean,Current_mean,0.06198860369573733,0.0490813866210417
+01-Start 3V,vibration_peak_abs_mean,Voltage_mean,-0.011314721873602671,-0.09355732106058536
+01-Start 3V,vibration_peak_abs_mean,temp_mot_mean,0.4627657143778367,0.5433114791810445
+01-Start 3V,vibration_peak_abs_mean,temp_amb_mean,0.46493960929386063,0.4895387623648494
+01-Start 3V,vibration_crest_factor_mean,speed_rpm_mean,-0.02223773679918573,0.0029905746576185067
+01-Start 3V,vibration_crest_factor_mean,Current_mean,0.05296112532389358,0.05725418877583886
+01-Start 3V,vibration_crest_factor_mean,Voltage_mean,-0.037404899044944755,-0.02351406856687547
+01-Start 3V,vibration_crest_factor_mean,temp_mot_mean,-0.020973526185289342,-0.038538072233724414
+01-Start 3V,vibration_crest_factor_mean,temp_amb_mean,0.009138004626085192,0.020936853002070394
+01-Start 3V,vibration_dominant_frequency_hz_mean,speed_rpm_mean,0.01846513413321695,0.3865681964406151
+01-Start 3V,vibration_dominant_frequency_hz_mean,Current_mean,-0.09618493627197638,-0.014910886974395656
+01-Start 3V,vibration_dominant_frequency_hz_mean,Voltage_mean,0.00226114090115946,0.0732165878890449
+01-Start 3V,vibration_dominant_frequency_hz_mean,temp_mot_mean,-0.0726172565086599,-0.34896101054150835
+01-Start 3V,vibration_dominant_frequency_hz_mean,temp_amb_mean,-0.3189796174650832,-0.3629277901974702
+01-Start 3V,vibration_band_power_0_4000_hz_mean,speed_rpm_mean,-0.18631732027889744,-0.19991704030924176
+01-Start 3V,vibration_band_power_0_4000_hz_mean,Current_mean,0.09370868140828785,0.10188108189308719
+01-Start 3V,vibration_band_power_0_4000_hz_mean,Voltage_mean,0.034483049207852515,-0.11981491331275394
+01-Start 3V,vibration_band_power_0_4000_hz_mean,temp_mot_mean,0.4470581721667548,0.5625747642051991
+01-Start 3V,vibration_band_power_0_4000_hz_mean,temp_amb_mean,0.5851886006864684,0.6087560386473431
+01-Start 3V,vibration_band_power_4000_8000_hz_mean,speed_rpm_mean,-0.0018017360640279034,-0.020692476188675743
+01-Start 3V,vibration_band_power_4000_8000_hz_mean,Current_mean,0.01069379559751644,-0.007578965545027416
+01-Start 3V,vibration_band_power_4000_8000_hz_mean,Voltage_mean,0.03828334519782846,-0.03542280188008177
+01-Start 3V,vibration_band_power_4000_8000_hz_mean,temp_mot_mean,0.36662591915528453,0.5493156199677939
+01-Start 3V,vibration_band_power_4000_8000_hz_mean,temp_amb_mean,0.6505109433350308,0.7023349436392916
+01-Start 3V,vibration_band_power_8000_16000_hz_mean,speed_rpm_mean,-0.46055314918410395,-0.44048289154165204
+01-Start 3V,vibration_band_power_8000_16000_hz_mean,Current_mean,0.018979242917609173,0.04375267360456066
+01-Start 3V,vibration_band_power_8000_16000_hz_mean,Voltage_mean,0.01424356529203781,-0.15161419334433537
+01-Start 3V,vibration_band_power_8000_16000_hz_mean,temp_mot_mean,0.6165089562700778,0.7628479411088108
+01-Start 3V,vibration_band_power_8000_16000_hz_mean,temp_amb_mean,0.5648012946989321,0.5803427651253739
+01-Start 3V,vibration_band_power_16000_26000_hz_mean,speed_rpm_mean,-0.16874099945295792,-0.10304686359912309
+01-Start 3V,vibration_band_power_16000_26000_hz_mean,Current_mean,-0.09011765756087221,-0.11139109481564671
+01-Start 3V,vibration_band_power_16000_26000_hz_mean,Voltage_mean,-0.018168293792921168,-0.0023150278476529998
+01-Start 3V,vibration_band_power_16000_26000_hz_mean,temp_mot_mean,0.4544001396602322,0.47919254658385096
+01-Start 3V,vibration_band_power_16000_26000_hz_mean,temp_amb_mean,0.2620535078725039,0.2583994708994709
+02-Change 5V,vibration_rms_mean,speed_rpm_mean,-0.21363048752445252,-0.2552496192945631
+02-Change 5V,vibration_rms_mean,Current_mean,0.21052549240534932,0.27809287064078747
+02-Change 5V,vibration_rms_mean,Voltage_mean,0.1789605759282032,-0.1045677925509849
+02-Change 5V,vibration_rms_mean,temp_mot_mean,0.3611501554048805,0.26094579577725646
+02-Change 5V,vibration_rms_mean,temp_amb_mean,0.3084955345719103,0.3060377824422768
+02-Change 5V,vibration_peak_abs_mean,speed_rpm_mean,-0.27352096646299695,-0.4968596946125035
+02-Change 5V,vibration_peak_abs_mean,Current_mean,0.16671323015236203,0.156312509859927
+02-Change 5V,vibration_peak_abs_mean,Voltage_mean,0.12383364901100163,-0.05251026912404415
+02-Change 5V,vibration_peak_abs_mean,temp_mot_mean,0.48983286632187617,0.49114705519199897
+02-Change 5V,vibration_peak_abs_mean,temp_amb_mean,0.43704591227770756,0.5110013581923694
+02-Change 5V,vibration_crest_factor_mean,speed_rpm_mean,-0.27544834265119716,-0.5725892085442648
+02-Change 5V,vibration_crest_factor_mean,Current_mean,0.08387119630473118,0.026893094407940465
+02-Change 5V,vibration_crest_factor_mean,Voltage_mean,0.05020754613167048,-0.06588684653846204
+02-Change 5V,vibration_crest_factor_mean,temp_mot_mean,0.48459401115777767,0.586697946248508
+02-Change 5V,vibration_crest_factor_mean,temp_amb_mean,0.4493296024591791,0.5941556570770054
+02-Change 5V,vibration_dominant_frequency_hz_mean,speed_rpm_mean,-0.1821744526315338,0.1531342441441177
+02-Change 5V,vibration_dominant_frequency_hz_mean,Current_mean,-0.4592256650008189,0.0037794887886199334
+02-Change 5V,vibration_dominant_frequency_hz_mean,Voltage_mean,-0.4200222617032689,-0.1577998325601577
+02-Change 5V,vibration_dominant_frequency_hz_mean,temp_mot_mean,0.03172713162427444,-0.12923943951425268
+02-Change 5V,vibration_dominant_frequency_hz_mean,temp_amb_mean,0.028005068487519234,-0.05476373039050042
+02-Change 5V,vibration_band_power_0_4000_hz_mean,speed_rpm_mean,-0.12361683113975283,-0.03235790426801662
+02-Change 5V,vibration_band_power_0_4000_hz_mean,Current_mean,0.17864064206980737,0.28825906947574503
+02-Change 5V,vibration_band_power_0_4000_hz_mean,Voltage_mean,0.09259060686995521,-0.08753632259995069
+02-Change 5V,vibration_band_power_0_4000_hz_mean,temp_mot_mean,0.29578627612175984,0.04878791620364654
+02-Change 5V,vibration_band_power_0_4000_hz_mean,temp_amb_mean,0.2324468264083612,0.1094867679137342
+02-Change 5V,vibration_band_power_4000_8000_hz_mean,speed_rpm_mean,-0.20069184182903418,-0.3599045149606947
+02-Change 5V,vibration_band_power_4000_8000_hz_mean,Current_mean,0.10483572556648864,0.10689737495608045
+02-Change 5V,vibration_band_power_4000_8000_hz_mean,Voltage_mean,0.07851764861607788,-0.0008067105148387406
+02-Change 5V,vibration_band_power_4000_8000_hz_mean,temp_mot_mean,0.3937153178211533,0.32506893855208463
+02-Change 5V,vibration_band_power_4000_8000_hz_mean,temp_amb_mean,0.3372698364916214,0.3713297938017039
+02-Change 5V,vibration_band_power_8000_16000_hz_mean,speed_rpm_mean,-0.35681600322838125,-0.6977404617854056
+02-Change 5V,vibration_band_power_8000_16000_hz_mean,Current_mean,0.08007766377541851,0.12309743917243395
+02-Change 5V,vibration_band_power_8000_16000_hz_mean,Voltage_mean,0.08272278703790092,-0.09064792030004297
+02-Change 5V,vibration_band_power_8000_16000_hz_mean,temp_mot_mean,0.5306498098342693,0.6293369551796518
+02-Change 5V,vibration_band_power_8000_16000_hz_mean,temp_amb_mean,0.4895625084759272,0.6525167716178952
+02-Change 5V,vibration_band_power_16000_26000_hz_mean,speed_rpm_mean,-0.3178799080705499,-0.7020866773675761
+02-Change 5V,vibration_band_power_16000_26000_hz_mean,Current_mean,0.07729389750996253,0.14388258253945252
+02-Change 5V,vibration_band_power_16000_26000_hz_mean,Voltage_mean,0.08528685152271055,-0.07583902013478895
+02-Change 5V,vibration_band_power_16000_26000_hz_mean,temp_mot_mean,0.5020914977660194,0.6894266781907231
+02-Change 5V,vibration_band_power_16000_26000_hz_mean,temp_amb_mean,0.4949866422064958,0.7117998106762152
+03-Re_start 3V,vibration_rms_mean,speed_rpm_mean,0.7977401847157874,0.7601214574898785
+03-Re_start 3V,vibration_rms_mean,Current_mean,-0.024016827630302752,-0.09211458696853339
+03-Re_start 3V,vibration_rms_mean,Voltage_mean,0.21283182518087515,0.07925903472127652
+03-Re_start 3V,vibration_rms_mean,temp_mot_mean,-0.14921652418884468,0.36295546558704456
+03-Re_start 3V,vibration_rms_mean,temp_amb_mean,-0.15171573782396117,-0.312753036437247
+03-Re_start 3V,vibration_peak_abs_mean,speed_rpm_mean,0.6073452764807503,0.5261133603238867
+03-Re_start 3V,vibration_peak_abs_mean,Current_mean,0.1131684527696519,0.09272193589360063
+03-Re_start 3V,vibration_peak_abs_mean,Voltage_mean,0.12656229475403535,-0.007186962279962494
+03-Re_start 3V,vibration_peak_abs_mean,temp_mot_mean,-0.28768729242550833,-0.0742914979757085
+03-Re_start 3V,vibration_peak_abs_mean,temp_amb_mean,0.17333299818267406,0.11234817813765183
+03-Re_start 3V,vibration_crest_factor_mean,speed_rpm_mean,0.011174386052650111,-0.013157894736842106
+03-Re_start 3V,vibration_crest_factor_mean,Current_mean,0.16813840107729797,0.14657354058289707
+03-Re_start 3V,vibration_crest_factor_mean,Voltage_mean,-0.042128991115363765,-0.0705537001286459
+03-Re_start 3V,vibration_crest_factor_mean,temp_mot_mean,-0.23197568204520666,-0.31963562753036434
+03-Re_start 3V,vibration_crest_factor_mean,temp_amb_mean,0.3758488675119935,0.332591093117409
+03-Re_start 3V,vibration_dominant_frequency_hz_mean,speed_rpm_mean,0.33991719477000554,0.704251012145749
+03-Re_start 3V,vibration_dominant_frequency_hz_mean,Current_mean,-0.18899488281684695,-0.13736208188604374
+03-Re_start 3V,vibration_dominant_frequency_hz_mean,Voltage_mean,0.06552824266619998,0.05617977556872091
+03-Re_start 3V,vibration_dominant_frequency_hz_mean,temp_mot_mean,-0.2602358066085164,-0.017206477732793525
+03-Re_start 3V,vibration_dominant_frequency_hz_mean,temp_amb_mean,0.0824259815758799,0.026315789473684213
+03-Re_start 3V,vibration_band_power_0_4000_hz_mean,speed_rpm_mean,0.44365239530967,-0.5380566801619433
+03-Re_start 3V,vibration_band_power_0_4000_hz_mean,Current_mean,0.3425467923396213,0.31845328637692966
+03-Re_start 3V,vibration_band_power_0_4000_hz_mean,Voltage_mean,0.1682758603382623,-0.06711205621993147
+03-Re_start 3V,vibration_band_power_0_4000_hz_mean,temp_mot_mean,-0.20825616512061493,-0.1360323886639676
+03-Re_start 3V,vibration_band_power_0_4000_hz_mean,temp_amb_mean,0.14572732241149527,0.11315789473684211
+03-Re_start 3V,vibration_band_power_4000_8000_hz_mean,speed_rpm_mean,0.4680890226216248,-0.029352226720647776
+03-Re_start 3V,vibration_band_power_4000_8000_hz_mean,Current_mean,0.03658580318035907,0.0906974394767098
+03-Re_start 3V,vibration_band_power_4000_8000_hz_mean,Voltage_mean,0.21868539689653302,0.006377163713206157
+03-Re_start 3V,vibration_band_power_4000_8000_hz_mean,temp_mot_mean,0.166279065481453,0.4908906882591093
+03-Re_start 3V,vibration_band_power_4000_8000_hz_mean,temp_amb_mean,-0.3554540732787488,-0.44858299595141704
+03-Re_start 3V,vibration_band_power_8000_16000_hz_mean,speed_rpm_mean,0.6144995712849499,0.8534412955465588
+03-Re_start 3V,vibration_band_power_8000_16000_hz_mean,Current_mean,-0.15514579030331271,-0.18159732859510866
+03-Re_start 3V,vibration_band_power_8000_16000_hz_mean,Voltage_mean,0.21660333766867376,0.17906670807399508
+03-Re_start 3V,vibration_band_power_8000_16000_hz_mean,temp_mot_mean,-0.32663394653312816,-0.015384615384615387
+03-Re_start 3V,vibration_band_power_8000_16000_hz_mean,temp_amb_mean,0.05499440425497436,0.03137651821862348
+03-Re_start 3V,vibration_band_power_16000_26000_hz_mean,speed_rpm_mean,0.3196156129821118,0.3111336032388664
+03-Re_start 3V,vibration_band_power_16000_26000_hz_mean,Current_mean,0.04944384210086233,0.1593278680093094
+03-Re_start 3V,vibration_band_power_16000_26000_hz_mean,Voltage_mean,-0.11644649097740063,-0.05638222521040999
+03-Re_start 3V,vibration_band_power_16000_26000_hz_mean,temp_mot_mean,0.5109891974148734,0.6621457489878544
+03-Re_start 3V,vibration_band_power_16000_26000_hz_mean,temp_amb_mean,-0.6214328276999365,-0.658502024291498
+04-Change 5V,vibration_rms_mean,speed_rpm_mean,0.08005933024607614,-0.03792738937085369
+04-Change 5V,vibration_rms_mean,Current_mean,0.15339789081221553,-0.047634019116112494
+04-Change 5V,vibration_rms_mean,Voltage_mean,0.36544890335756414,0.15412586556368385
+04-Change 5V,vibration_rms_mean,temp_mot_mean,0.21490584958895825,0.05897791062185608
+04-Change 5V,vibration_rms_mean,temp_amb_mean,0.155986576493151,0.07208208792009914
+04-Change 5V,vibration_peak_abs_mean,speed_rpm_mean,0.17293719793959597,-0.17822774659182034
+04-Change 5V,vibration_peak_abs_mean,Current_mean,0.19616508845054081,-0.1811131616440826
+04-Change 5V,vibration_peak_abs_mean,Voltage_mean,0.4728553366503502,0.30562707116507226
+04-Change 5V,vibration_peak_abs_mean,temp_mot_mean,0.3139530171679918,0.2001166435809579
+04-Change 5V,vibration_peak_abs_mean,temp_amb_mean,0.31247676805602104,0.21404097105781142
+04-Change 5V,vibration_crest_factor_mean,speed_rpm_mean,-0.06407946550248225,-0.16370197565065248
+04-Change 5V,vibration_crest_factor_mean,Current_mean,-0.11295224418683297,-0.04760667990483484
+04-Change 5V,vibration_crest_factor_mean,Voltage_mean,-0.22854177328639413,-0.07301658200663642
+04-Change 5V,vibration_crest_factor_mean,temp_mot_mean,0.048610113824885066,0.18334912881825471
+04-Change 5V,vibration_crest_factor_mean,temp_amb_mean,0.10569572183404151,0.16359262229350438
+04-Change 5V,vibration_dominant_frequency_hz_mean,speed_rpm_mean,-0.41953911349834316,0.20750317179198177
+04-Change 5V,vibration_dominant_frequency_hz_mean,Current_mean,-0.43109548735259484,-0.025524935321234978
+04-Change 5V,vibration_dominant_frequency_hz_mean,Voltage_mean,-0.5701996315428277,-0.02776017707356674
+04-Change 5V,vibration_dominant_frequency_hz_mean,temp_mot_mean,-0.11771871142711791,-0.19988879480027424
+04-Change 5V,vibration_dominant_frequency_hz_mean,temp_amb_mean,-0.09411501871335246,-0.19625942708446634
+04-Change 5V,vibration_band_power_0_4000_hz_mean,speed_rpm_mean,-0.025615285924348304,-0.06470073631260478
+04-Change 5V,vibration_band_power_0_4000_hz_mean,Current_mean,0.0864352875814176,-0.06495796599572409
+04-Change 5V,vibration_band_power_0_4000_hz_mean,Voltage_mean,0.22637303284652804,0.17227976363622752
+04-Change 5V,vibration_band_power_0_4000_hz_mean,temp_mot_mean,0.21405803858994735,0.07840635707516219
+04-Change 5V,vibration_band_power_0_4000_hz_mean,temp_amb_mean,0.14156257800438396,0.09109134650433769
+04-Change 5V,vibration_band_power_4000_8000_hz_mean,speed_rpm_mean,0.0875206281077769,0.12152803091054894
+04-Change 5V,vibration_band_power_4000_8000_hz_mean,Current_mean,0.10779622166057629,-0.014972774709732703
+04-Change 5V,vibration_band_power_4000_8000_hz_mean,Voltage_mean,0.2304795674468422,0.13530668909791949
+04-Change 5V,vibration_band_power_4000_8000_hz_mean,temp_mot_mean,0.08728373868614547,-0.07563607202741124
+04-Change 5V,vibration_band_power_4000_8000_hz_mean,temp_amb_mean,0.023417379441470928,-0.05411168622876722
+04-Change 5V,vibration_band_power_8000_16000_hz_mean,speed_rpm_mean,0.13570995665796376,0.14822847561420133
+04-Change 5V,vibration_band_power_8000_16000_hz_mean,Current_mean,0.128259261737438,-0.04572027432667618
+04-Change 5V,vibration_band_power_8000_16000_hz_mean,Voltage_mean,0.3113710987097096,0.1843732489486098
+04-Change 5V,vibration_band_power_8000_16000_hz_mean,temp_mot_mean,0.08937149781299075,-0.10304731355252605
+04-Change 5V,vibration_band_power_8000_16000_hz_mean,temp_amb_mean,0.0396778461721231,-0.07855216155135962
+04-Change 5V,vibration_band_power_16000_26000_hz_mean,speed_rpm_mean,0.11848627745684416,0.0032623751549172558
+04-Change 5V,vibration_band_power_16000_26000_hz_mean,Current_mean,0.17830245239195483,-0.010735196961695144
+04-Change 5V,vibration_band_power_16000_26000_hz_mean,Voltage_mean,0.36648678001876916,0.14618809185826945
+04-Change 5V,vibration_band_power_16000_26000_hz_mean,temp_mot_mean,0.1633869828997573,0.049409491871400445
+04-Change 5V,vibration_band_power_16000_26000_hz_mean,temp_amb_mean,0.12467241204393292,0.08148647663483269

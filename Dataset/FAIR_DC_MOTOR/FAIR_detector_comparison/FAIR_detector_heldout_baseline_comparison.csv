@@ -1,0 +1,4 @@
+method,threshold,heldout_baseline_flag_rate,training_flag_rate
+Robust statistical feature deviation,4.528691850633728,0.42560975609756097,0.01
+Isolation Forest (train-calibrated threshold),0.08710271981245711,0.8060975609756098,0.01
+Condition-aware Huber residual,0.1432118553940237,0.5890243902439024,0.01

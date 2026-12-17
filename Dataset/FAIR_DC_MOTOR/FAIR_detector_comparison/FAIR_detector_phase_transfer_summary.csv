@@ -1,0 +1,5 @@
+phase,windows,recordings,statistical_flag_rate,isolation_forest_flag_rate,condition_aware_flag_rate,median_vibration_rms,median_current,median_voltage,median_rpm,meaning
+01-Start 3V,3220,161,0.11583850931677019,0.2127329192546584,0.15745341614906833,1.022025425274372,1.5697765130332033,2.963013523962891,7888.854175,Deviation from Phase 1 baseline; not a confirmed fault label.
+02-Change 5V,1196,66,0.9966555183946488,0.9991638795986622,1.0,3.067810951844731,2.6078186267724615,4.882208256831055,9927.027871,Deviation from Phase 1 baseline; not a confirmed fault label.
+03-Re_start 3V,780,39,0.9910256410256411,0.9871794871794872,0.9961538461538462,1.4951595097918777,1.524537247645508,3.009911915000977,7929.310895,Deviation from Phase 1 baseline; not a confirmed fault label.
+04-Change 5V,96,9,1.0,1.0,1.0,3.206231312514292,2.6156320685605468,4.859985438295899,10244.894469,Deviation from Phase 1 baseline; not a confirmed fault label.

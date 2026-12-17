@@ -1,0 +1,12 @@
+check,value,details
+total_recordings,377,
+train_recordings,301,"{'01-Start 3V': 161, '02-Change 5V': 90, '03-Re_start 3V': 39, '04-Change 5V': 11}"
+test_recordings,76,{'04-Change 5V': 76}
+train_windows,6020,
+test_windows,1520,
+recording_overlap,0,
+latest_train_timestamp,2020-12-02 17:55:00.432000,
+earliest_test_timestamp,2020-12-02 17:55:04.830000,
+strict_chronological_order,True,
+scaler_fit_scope,train only,
+existing_random_split_overwritten,False,

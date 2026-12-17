@@ -1,0 +1,6 @@
+dataset,phase,total_recordings,total_windows,mean_anomaly_rate,mean_anomaly_score,fully_anomalous_recordings,fully_reference_like_recordings
+chronological_test,04-Change 5V,76,1520,100.0,-0.22805256704514293,76,0
+other_training_phases,02-Change 5V,90,1800,100.0,-0.216898258157484,90,0
+other_training_phases,03-Re_start 3V,39,780,100.0,-0.1538343088614312,39,0
+other_training_phases,04-Change 5V,11,220,100.0,-0.21948152058223558,11,0
+reference_validation,01-Start 3V,33,660,5.0,0.045565055777158525,0,28

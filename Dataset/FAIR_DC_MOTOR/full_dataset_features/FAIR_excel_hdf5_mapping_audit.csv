@@ -1,0 +1,9 @@
+check,count
+Excel rows,377
+Unique Excel filenames,377
+HDF5 recordings found,377
+HDF5 filenames absent from Excel,0
+Excel filenames absent from HDF5,0
+Recordings successfully extracted,377
+Recordings with extraction errors,0
+Total complete 100ms windows,7540
