@@ -26,6 +26,13 @@ DEFAULT_TRAIN_DATA_PATH = (
     / "FAIR_chrono_train.csv"
 )
 
+DEFAULT_FORECAST_BUNDLE_PATH = (
+    PROJECT_ROOT
+    / "forecasting"
+    / "artifacts"
+    / "forecast_bundle.joblib"
+)
+
 
 def _default_cors_origins() -> list[str]:
     raw = os.getenv("MOTOR_TWIN_CORS_ORIGINS", "")
@@ -53,4 +60,11 @@ class BackendSettings:
     abandoned_session_ttl_seconds: float = 7200.0
     bundle_path: Path = DEFAULT_BUNDLE_PATH
     train_data_path: Path = DEFAULT_TRAIN_DATA_PATH
+    forecast_bundle_path: Path = DEFAULT_FORECAST_BUNDLE_PATH
+    max_active_producers: int = 4
+    max_total_producers: int = 32
+    orchestration_loopback_url: str = field(
+        default_factory=lambda: os.getenv("MOTOR_TWIN_LOOPBACK_URL", "http://127.0.0.1:8000")
+    )
+    orchestration_request_deadline_seconds: float = 6.0
     log_level: str = os.getenv("MOTOR_TWIN_LOG_LEVEL", "INFO")

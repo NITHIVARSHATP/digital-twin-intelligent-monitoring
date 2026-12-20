@@ -5,13 +5,24 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Callable, Optional
 
 from fastapi import FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend.config import BackendSettings
+from backend.orchestration import (
+    InvalidScenarioError,
+    ProducerAlreadyExistsError,
+    ProducerCapacityError,
+    ProducerManager,
+    ProducerNotFoundError,
+    ProducerStateError,
+)
+from backend.routers.forecast import router as forecast_router
+from backend.routers.orchestration import router as orchestration_router
+from forecasting.forecast_service import ForecastService
 from backend.schemas import (
     AssessmentResponse,
     CreateStreamRequest,
@@ -40,7 +51,10 @@ from predictive_maintenance import ConditionAssessmentEngine
 logger = logging.getLogger("motor_twin_backend")
 
 
-def create_app(settings: Optional[BackendSettings] = None) -> FastAPI:
+def create_app(
+    settings: Optional[BackendSettings] = None,
+    api_client_factory: Optional[Callable] = None,
+) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     cfg = settings or BackendSettings()
     logging.basicConfig(
@@ -76,7 +90,27 @@ def create_app(settings: Optional[BackendSettings] = None) -> FastAPI:
             logger.exception("Failed to initialize ConditionAssessmentEngine.")
             app.state.load_error = str(exc)
             app.state.session_manager = StreamSessionManager(base_engine=None)
-        yield
+
+        app.state.forecast_service = None
+        try:
+            app.state.forecast_service = ForecastService(bundle_path=cfg.forecast_bundle_path)
+            logger.info("ForecastService loaded from %s", cfg.forecast_bundle_path)
+        except Exception:
+            logger.exception("ForecastService failed to load (forecast routes will return 503).")
+
+        app.state.producer_manager = ProducerManager(
+            session_manager=app.state.session_manager,
+            loopback_url=cfg.orchestration_loopback_url,
+            request_deadline_seconds=cfg.orchestration_request_deadline_seconds,
+            max_active_producers=cfg.max_active_producers,
+            max_total_producers=cfg.max_total_producers,
+            api_client_factory=api_client_factory,
+        )
+        try:
+            yield
+        finally:
+            logger.info("Shutting down active orchestration producers...")
+            app.state.producer_manager.stop_all()
 
     app = FastAPI(
         title=cfg.app_title,
@@ -104,20 +138,25 @@ def create_app(settings: Optional[BackendSettings] = None) -> FastAPI:
 
     @app.exception_handler(StreamNotFoundError)
     @app.exception_handler(NoAssessmentsError)
+    @app.exception_handler(ProducerNotFoundError)
     async def handle_not_found(_: Request, exc: Exception) -> JSONResponse:
         return JSONResponse(status_code=404, content={"detail": str(exc)})
 
     @app.exception_handler(StreamAlreadyExistsError)
     @app.exception_handler(StreamClosedError)
+    @app.exception_handler(ProducerAlreadyExistsError)
+    @app.exception_handler(ProducerStateError)
     async def handle_conflict(_: Request, exc: Exception) -> JSONResponse:
         return JSONResponse(status_code=409, content={"detail": str(exc)})
 
     @app.exception_handler(StreamCapacityError)
+    @app.exception_handler(ProducerCapacityError)
     async def handle_capacity(_: Request, exc: StreamCapacityError) -> JSONResponse:
         return JSONResponse(status_code=429, content={"detail": str(exc)})
 
     @app.exception_handler(InvalidWindowInputError)
-    async def handle_invalid_window(_: Request, exc: InvalidWindowInputError) -> JSONResponse:
+    @app.exception_handler(InvalidScenarioError)
+    async def handle_invalid_window(_: Request, exc: Exception) -> JSONResponse:
         return JSONResponse(status_code=422, content={"detail": str(exc)})
 
     @app.exception_handler(Exception)
@@ -265,6 +304,9 @@ def create_app(settings: Optional[BackendSettings] = None) -> FastAPI:
     def close_stream(request: Request, stream_id: str) -> dict:
         mgr: StreamSessionManager = request.app.state.session_manager
         return mgr.close_stream(stream_id)
+
+    app.include_router(orchestration_router)
+    app.include_router(forecast_router)
 
     return app
 

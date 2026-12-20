@@ -1,0 +1,1081 @@
+{
+  "created_at": "2026-12-20T08:25:30+00:00",
+  "environment": {
+    "scikit_learn_version": "1.5.2",
+    "numpy_version": "2.1.1"
+  },
+  "lookback_windows": 10,
+  "horizon_windows": 5,
+  "window_duration_ms": 100,
+  "horizon_duration_seconds": 0.5,
+  "is_rul_model": false,
+  "target_features": [
+    "vibration_rms",
+    "vibration_peak_abs"
+  ],
+  "split_summary": {
+    "train_recordings": 241,
+    "validation_recordings": 60,
+    "holdout_test_recordings": 76,
+    "overlap_train_val": 0,
+    "overlap_train_test": 0,
+    "overlap_val_test": 0,
+    "train_date_range": [
+      "2020-12-02 17:25:03.604000",
+      "2020-12-02 17:42:39.824000"
+    ],
+    "validation_date_range": [
+      "2020-12-02 17:42:44.225000",
+      "2020-12-02 17:55:00.432000"
+    ],
+    "holdout_test_date_range": [
+      "2020-12-02 17:55:04.830000",
+      "2020-12-02 18:00:35.242000"
+    ],
+    "holdout_phases": [
+      "04-Change 5V"
+    ]
+  },
+  "features": {
+    "vibration_rms": {
+      "feature": "vibration_rms",
+      "lookback": 10,
+      "horizon": 5,
+      "sequence_counts": {
+        "train": {
+          "recordings": 241,
+          "sequences": 1446
+        },
+        "validation": {
+          "recordings": 60,
+          "sequences": 360
+        },
+        "holdout_test": {
+          "recordings": 76,
+          "sequences": 456
+        }
+      },
+      "selected_model": "persistence",
+      "beats_persistence_on_validation": false,
+      "selection_reason": "No candidate model outperformed the persistence baseline on both validation MAE and RMSE. Retaining persistence baseline transparently as the reference forecast.",
+      "models": {
+        "persistence": {
+          "validation": {
+            "overall": {
+              "mae": 0.28477638144390294,
+              "rmse": 0.9880360983109405,
+              "smape_pct": 6.74240097643221
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.16418175907943794,
+                "rmse": 0.6522184711999749,
+                "smape_pct": 4.317878455582075
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.24396202812385673,
+                "rmse": 0.8984896194503214,
+                "smape_pct": 5.963311919703055
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.3035017837179279,
+                "rmse": 1.0417047813707405,
+                "smape_pct": 7.124828335652602
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.3429249209678739,
+                "rmse": 1.1169620698852563,
+                "smape_pct": 7.875724534858447
+              },
+              {
+                "horizon_step": 5,
+                "mae": 0.3693114153304181,
+                "rmse": 1.1470183129750362,
+                "smape_pct": 8.430261636364873
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.0,
+            "rmse_delta": 0.0,
+            "mae_skill_pct": 0.0,
+            "rmse_skill_pct": 0.0
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.7551442597916035,
+              "rmse": 1.221291662670364,
+              "smape_pct": 7.963583160999604
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.5147509710474565,
+                "rmse": 0.7663575724007345,
+                "smape_pct": 5.21329005810965
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.6585504123161358,
+                "rmse": 1.050005953460187,
+                "smape_pct": 6.840559223008778
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.7731360616693383,
+                "rmse": 1.252448298796722,
+                "smape_pct": 8.149469975876508
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.8616645916349132,
+                "rmse": 1.381196380675714,
+                "smape_pct": 9.275280796903793
+              },
+              {
+                "horizon_step": 5,
+                "mae": 0.9676192622901733,
+                "rmse": 1.5138097675442688,
+                "smape_pct": 10.339315751099285
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.0,
+            "rmse_delta": 0.0,
+            "mae_skill_pct": 0.0,
+            "rmse_skill_pct": 0.0
+          }
+        },
+        "moving_average_3": {
+          "validation": {
+            "overall": {
+              "mae": 0.3015047706907854,
+              "rmse": 1.0579412389236056,
+              "smape_pct": 7.6740794815285645
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.24330677612185928,
+                "rmse": 0.9046521507391504,
+                "smape_pct": 6.3926983721240696
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.28777673694081896,
+                "rmse": 1.02814488634696,
+                "smape_pct": 7.343768097780935
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.3117979481876896,
+                "rmse": 1.0840475647510135,
+                "smape_pct": 7.844295150975806
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.31882850032237636,
+                "rmse": 1.1128177779537376,
+                "smape_pct": 8.095483442043882
+              },
+              {
+                "horizon_step": 5,
+                "mae": 0.34581389188118267,
+                "rmse": 1.1433277633055168,
+                "smape_pct": 8.694152344718136
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.01672838924688247,
+            "rmse_delta": 0.06990514061266506,
+            "mae_skill_pct": -5.874219330291523,
+            "rmse_skill_pct": -7.075160586963242
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.8021875912124379,
+              "rmse": 1.2832562860896277,
+              "smape_pct": 8.714486555881168
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.5764053405411917,
+                "rmse": 0.900920282887436,
+                "smape_pct": 6.054390751031996
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.7024045441552867,
+                "rmse": 1.127956596753468,
+                "smape_pct": 7.564770528768073
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.8218589115034889,
+                "rmse": 1.2997081095757377,
+                "smape_pct": 8.928868099535435
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.9075040906860345,
+                "rmse": 1.4254209056515095,
+                "smape_pct": 9.993114876347617
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.0027650691761874,
+                "rmse": 1.5584364312668548,
+                "smape_pct": 11.031288523722717
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.04704333142083439,
+            "rmse_delta": 0.061964623419263676,
+            "mae_skill_pct": -6.229714496382042,
+            "rmse_skill_pct": -5.073695769262645
+          }
+        },
+        "moving_average_5": {
+          "validation": {
+            "overall": {
+              "mae": 0.2971370493857515,
+              "rmse": 1.0715397896624517,
+              "smape_pct": 8.359188094154273
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.2504997060321523,
+                "rmse": 0.9616569390095437,
+                "smape_pct": 7.369693006484638
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.2689567877162966,
+                "rmse": 1.0342489585569197,
+                "smape_pct": 7.7791223872641515
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.2829128195506774,
+                "rmse": 1.084593386986137,
+                "smape_pct": 8.17646008729551
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.32430509710367117,
+                "rmse": 1.1180544226801294,
+                "smape_pct": 8.945377596061643
+              },
+              {
+                "horizon_step": 5,
+                "mae": 0.3590108365259597,
+                "rmse": 1.1489752479315298,
+                "smape_pct": 9.525287393665423
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.012360667941848535,
+            "rmse_delta": 0.08350369135151114,
+            "mae_skill_pct": -4.340482128179376,
+            "rmse_skill_pct": -8.451481832927126
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.8753598303880399,
+              "rmse": 1.3483791282090714,
+              "smape_pct": 9.736330340546177
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.6600623210550162,
+                "rmse": 1.0070820287647149,
+                "smape_pct": 7.196215649083182
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.7757088703014979,
+                "rmse": 1.194828351363968,
+                "smape_pct": 8.593421392550407
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.8873459497094454,
+                "rmse": 1.3584989333392141,
+                "smape_pct": 9.880538135655339
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.9809297344913696,
+                "rmse": 1.485444507579368,
+                "smape_pct": 10.995625585816239
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.07275227638287,
+                "rmse": 1.6114396135393318,
+                "smape_pct": 12.015850939625714
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.1202155705964364,
+            "rmse_delta": 0.1270874655387073,
+            "mae_skill_pct": -15.919550342554704,
+            "rmse_skill_pct": -10.405988137250487
+          }
+        },
+        "ridge": {
+          "validation": {
+            "overall": {
+              "mae": 0.35605688335494895,
+              "rmse": 1.1535892388092277,
+              "smape_pct": 9.984732567586326
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.18832251984596232,
+                "rmse": 0.6533242796374101,
+                "smape_pct": 6.509410656868962
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.2941321581379229,
+                "rmse": 1.0037600396382298,
+                "smape_pct": 8.951550902719545
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.3938497642852653,
+                "rmse": 1.2298387359289453,
+                "smape_pct": 10.816238052928206
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.44154556559624736,
+                "rmse": 1.3367644165167427,
+                "smape_pct": 11.551793708089146
+              },
+              {
+                "horizon_step": 5,
+                "mae": 0.46243440890934717,
+                "rmse": 1.3856519787765367,
+                "smape_pct": 12.094669517325764
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.07128050191104601,
+            "rmse_delta": 0.16555314049828718,
+            "mae_skill_pct": -25.03034189479906,
+            "rmse_skill_pct": -16.755778536968663
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.8584705675680734,
+              "rmse": 1.3517265233818465,
+              "smape_pct": 9.162975215517353
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.5816435916784443,
+                "rmse": 0.826942430278573,
+                "smape_pct": 5.873770049266431
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.7441382686027684,
+                "rmse": 1.153394561607318,
+                "smape_pct": 7.676967366131166
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.8843770678951133,
+                "rmse": 1.407868204794568,
+                "smape_pct": 9.258472824848338
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.9800337382471769,
+                "rmse": 1.5357866948819896,
+                "smape_pct": 10.711626231375105
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.1021601714168643,
+                "rmse": 1.6676140195145495,
+                "smape_pct": 12.29403960596573
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.1033263077764699,
+            "rmse_delta": 0.13043486071148247,
+            "mae_skill_pct": -13.682989235061493,
+            "rmse_skill_pct": -10.680074604479458
+          }
+        },
+        "hist_gradient_boosting": {
+          "validation": {
+            "overall": {
+              "mae": 0.5336664427632049,
+              "rmse": 1.2650185491914403,
+              "smape_pct": 15.996227248878323
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.5052859324223422,
+                "rmse": 1.0797368842441422,
+                "smape_pct": 17.895694926094833
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.5622916576855176,
+                "rmse": 1.2695758170913982,
+                "smape_pct": 18.17341876206358
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.5410865122948008,
+                "rmse": 1.2842145264817653,
+                "smape_pct": 16.521084766066206
+              },
+              {
+                "horizon_step": 4,
+                "mae": 0.514087102636516,
+                "rmse": 1.3156962677859458,
+                "smape_pct": 13.538050069265566
+              },
+              {
+                "horizon_step": 5,
+                "mae": 0.5455810087768476,
+                "rmse": 1.3577339707611698,
+                "smape_pct": 13.852887720901425
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.24889006131930191,
+            "rmse_delta": 0.2769824508804998,
+            "mae_skill_pct": -87.39842119537917,
+            "rmse_skill_pct": -28.033636762260464
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 2.5938312606035385,
+              "rmse": 3.709684251245429,
+              "smape_pct": 24.076220107545037
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 2.36110287363779,
+                "rmse": 3.4915020970518937,
+                "smape_pct": 21.661397640816965
+              },
+              {
+                "horizon_step": 2,
+                "mae": 2.6862687296960255,
+                "rmse": 3.780196980601717,
+                "smape_pct": 25.114619521881323
+              },
+              {
+                "horizon_step": 3,
+                "mae": 2.4749543799666203,
+                "rmse": 3.544044888020724,
+                "smape_pct": 23.1208113751236
+              },
+              {
+                "horizon_step": 4,
+                "mae": 2.5711744784774364,
+                "rmse": 3.676510606882752,
+                "smape_pct": 23.829701904809035
+              },
+              {
+                "horizon_step": 5,
+                "mae": 2.875655841239822,
+                "rmse": 4.031293304015038,
+                "smape_pct": 26.65457009509426
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 1.8386870008119351,
+            "rmse_delta": 2.4883925885750653,
+            "mae_skill_pct": -243.48817818192194,
+            "rmse_skill_pct": -203.75088642905945
+          }
+        }
+      },
+      "uncertainty": {
+        "method": "empirical_validation_residual_quantiles",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "nominal_coverage_pct": 80.0,
+        "residual_lower_offsets": [
+          -0.060595365212242604,
+          -0.1047048278499692,
+          -0.14207381117464768,
+          -0.1572840278524861,
+          -0.174518014805101
+        ],
+        "residual_upper_offsets": [
+          0.09690556234066294,
+          0.14255741488824072,
+          0.12784226624660644,
+          0.1754792753444871,
+          0.2636966934599278
+        ],
+        "holdout_coverage_overall_pct": 19.342105263157894,
+        "holdout_coverage_per_horizon_pct": [
+          16.447368421052634,
+          18.421052631578945,
+          18.640350877192983,
+          19.956140350877195,
+          23.24561403508772
+        ]
+      },
+      "investigation_thresholds_3v_train": {
+        "p95": 1.2552596555196245,
+        "p99": 1.3380404882119956,
+        "source": "01-Start 3V recordings within training split only (not a failure limit)"
+      }
+    },
+    "vibration_peak_abs": {
+      "feature": "vibration_peak_abs",
+      "lookback": 10,
+      "horizon": 5,
+      "sequence_counts": {
+        "train": {
+          "recordings": 241,
+          "sequences": 1446
+        },
+        "validation": {
+          "recordings": 60,
+          "sequences": 360
+        },
+        "holdout_test": {
+          "recordings": 76,
+          "sequences": 456
+        }
+      },
+      "selected_model": "moving_average_5",
+      "beats_persistence_on_validation": true,
+      "selection_reason": "Selected 'moving_average_5' because it outperformed the persistence baseline on validation overall MAE (1.689783 vs 1.758516) and RMSE (5.879016 vs 6.919326).",
+      "models": {
+        "persistence": {
+          "validation": {
+            "overall": {
+              "mae": 1.7585161682045745,
+              "rmse": 6.919325687837388,
+              "smape_pct": 11.460592296558158
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 1.1505251897678677,
+                "rmse": 5.105337698342773,
+                "smape_pct": 8.940678236187464
+              },
+              {
+                "horizon_step": 2,
+                "mae": 1.711027209385534,
+                "rmse": 6.848760273553221,
+                "smape_pct": 11.220947714188002
+              },
+              {
+                "horizon_step": 3,
+                "mae": 1.7703052416537994,
+                "rmse": 6.9292912421300015,
+                "smape_pct": 11.629137620313987
+              },
+              {
+                "horizon_step": 4,
+                "mae": 1.9549844512856724,
+                "rmse": 7.392315241820178,
+                "smape_pct": 12.39695576819597
+              },
+              {
+                "horizon_step": 5,
+                "mae": 2.2057387489299978,
+                "rmse": 7.984606929611786,
+                "smape_pct": 13.115242143905375
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.0,
+            "rmse_delta": 0.0,
+            "mae_skill_pct": 0.0,
+            "rmse_skill_pct": 0.0
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.9794150719641073,
+              "rmse": 3.4968457191870344,
+              "smape_pct": 3.514926315344114
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.6850079459934253,
+                "rmse": 3.1855884469541857,
+                "smape_pct": 2.178612365460769
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.9763870789935436,
+                "rmse": 3.7895213260156444,
+                "smape_pct": 3.241037959297673
+              },
+              {
+                "horizon_step": 3,
+                "mae": 1.004234903085081,
+                "rmse": 3.4335966098233284,
+                "smape_pct": 3.654787203893067
+              },
+              {
+                "horizon_step": 4,
+                "mae": 1.0608944572793997,
+                "rmse": 3.244569080537978,
+                "smape_pct": 4.042038961505277
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.1705509744690865,
+                "rmse": 3.78343628040896,
+                "smape_pct": 4.45815508656378
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.0,
+            "rmse_delta": 0.0,
+            "mae_skill_pct": 0.0,
+            "rmse_skill_pct": 0.0
+          }
+        },
+        "moving_average_3": {
+          "validation": {
+            "overall": {
+              "mae": 1.7136898633545923,
+              "rmse": 6.205016131384182,
+              "smape_pct": 11.774563999493237
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 1.5046828829666659,
+                "rmse": 5.636067087933869,
+                "smape_pct": 10.593224585609368
+              },
+              {
+                "horizon_step": 2,
+                "mae": 1.72552753520148,
+                "rmse": 6.215549719138757,
+                "smape_pct": 11.71454259868303
+              },
+              {
+                "horizon_step": 3,
+                "mae": 1.6628543618103675,
+                "rmse": 5.896204239716344,
+                "smape_pct": 11.728236827785738
+              },
+              {
+                "horizon_step": 4,
+                "mae": 1.7102187717724229,
+                "rmse": 6.195339685572885,
+                "smape_pct": 11.927893380763983
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.9651657650220251,
+                "rmse": 6.997525074398027,
+                "smape_pct": 12.908922604624058
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": -0.04482630484998218,
+            "rmse_delta": -0.7143095564532054,
+            "mae_skill_pct": 2.5490982488804375,
+            "rmse_skill_pct": 10.323398387053818
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.9949939312602128,
+              "rmse": 3.1491737820179484,
+              "smape_pct": 3.8221549190730024
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.7947401451413905,
+                "rmse": 2.8736128778166137,
+                "smape_pct": 2.604078641743897
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.9662125458692801,
+                "rmse": 3.1841466667794296,
+                "smape_pct": 3.542114606840076
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.9064201418302551,
+                "rmse": 2.271485574688152,
+                "smape_pct": 3.7208681500369587
+              },
+              {
+                "horizon_step": 4,
+                "mae": 1.1084532390049238,
+                "rmse": 3.2388862151340456,
+                "smape_pct": 4.443435776558259
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.1991435844552152,
+                "rmse": 3.9420814234397046,
+                "smape_pct": 4.800277420185822
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.015578859296105585,
+            "rmse_delta": -0.34767193716908595,
+            "mae_skill_pct": -1.59062891128109,
+            "rmse_skill_pct": 9.942444279466656
+          }
+        },
+        "moving_average_5": {
+          "validation": {
+            "overall": {
+              "mae": 1.6897826536504343,
+              "rmse": 5.879016345501564,
+              "smape_pct": 12.489961936127322
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 1.503949137971347,
+                "rmse": 5.213769796990917,
+                "smape_pct": 11.588290238360372
+              },
+              {
+                "horizon_step": 2,
+                "mae": 1.5925522028519474,
+                "rmse": 5.495462141612381,
+                "smape_pct": 12.164511619649723
+              },
+              {
+                "horizon_step": 3,
+                "mae": 1.5569610944306664,
+                "rmse": 5.354593694091569,
+                "smape_pct": 12.208386458768807
+              },
+              {
+                "horizon_step": 4,
+                "mae": 1.7707722242790527,
+                "rmse": 6.163873197650787,
+                "smape_pct": 12.86137439701306
+              },
+              {
+                "horizon_step": 5,
+                "mae": 2.0246786087191593,
+                "rmse": 6.983241359278674,
+                "smape_pct": 13.627246966844647
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": -0.06873351455414012,
+            "rmse_delta": -1.0403093423358234,
+            "mae_skill_pct": 3.908608621114714,
+            "rmse_skill_pct": 15.034837053044813
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 0.9877474166292425,
+              "rmse": 3.122551054975409,
+              "smape_pct": 4.016093844020651
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 0.8115204213345633,
+                "rmse": 2.539271784489132,
+                "smape_pct": 2.9554570852913433
+              },
+              {
+                "horizon_step": 2,
+                "mae": 0.957217787566542,
+                "rmse": 3.013573150900049,
+                "smape_pct": 3.7682641514589745
+              },
+              {
+                "horizon_step": 3,
+                "mae": 0.9205961926319585,
+                "rmse": 2.4998336351567674,
+                "smape_pct": 3.929829239338512
+              },
+              {
+                "horizon_step": 4,
+                "mae": 1.0700742821986073,
+                "rmse": 3.306310557273696,
+                "smape_pct": 4.521193354269829
+              },
+              {
+                "horizon_step": 5,
+                "mae": 1.1793283994145414,
+                "rmse": 4.005152109310126,
+                "smape_pct": 4.9057253897446
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 0.008332344665135216,
+            "rmse_delta": -0.37429466421162516,
+            "mae_skill_pct": -0.8507470329638314,
+            "rmse_skill_pct": 10.703779756650036
+          }
+        },
+        "ridge": {
+          "validation": {
+            "overall": {
+              "mae": 1.963771782206482,
+              "rmse": 6.878267373527698,
+              "smape_pct": 14.019116872079062
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 1.3145573012193532,
+                "rmse": 5.183993571327027,
+                "smape_pct": 11.356684956578892
+              },
+              {
+                "horizon_step": 2,
+                "mae": 1.8415758528243809,
+                "rmse": 6.7440457203465325,
+                "smape_pct": 13.46077910004387
+              },
+              {
+                "horizon_step": 3,
+                "mae": 1.964321779466152,
+                "rmse": 6.74781972730225,
+                "smape_pct": 13.901106949440711
+              },
+              {
+                "horizon_step": 4,
+                "mae": 2.2429044320901963,
+                "rmse": 7.547198159058801,
+                "smape_pct": 15.21973571764612
+              },
+              {
+                "horizon_step": 5,
+                "mae": 2.4554995454323265,
+                "rmse": 7.855163725774516,
+                "smape_pct": 16.157277636685723
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.2052556140019075,
+            "rmse_delta": -0.04105831430968987,
+            "mae_skill_pct": -11.67209137527983,
+            "rmse_skill_pct": 0.5933860633538485
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 2.0605860762247463,
+              "rmse": 3.768697416125798,
+              "smape_pct": 6.401029653089955
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 1.0675799666486319,
+                "rmse": 3.141074928044005,
+                "smape_pct": 3.726885797330139
+              },
+              {
+                "horizon_step": 2,
+                "mae": 1.7579939636867825,
+                "rmse": 3.8903269405600533,
+                "smape_pct": 5.735375123979729
+              },
+              {
+                "horizon_step": 3,
+                "mae": 2.2825480730308594,
+                "rmse": 3.7101461574835883,
+                "smape_pct": 6.936866936362575
+              },
+              {
+                "horizon_step": 4,
+                "mae": 2.3262711205357745,
+                "rmse": 3.544309027660792,
+                "smape_pct": 7.203530669300225
+              },
+              {
+                "horizon_step": 5,
+                "mae": 2.868537257221683,
+                "rmse": 4.437014161582573,
+                "smape_pct": 8.402489738477097
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 1.081171004260639,
+            "rmse_delta": 0.27185169693876343,
+            "mae_skill_pct": -110.38945950591425,
+            "rmse_skill_pct": -7.774197627511144
+          }
+        },
+        "hist_gradient_boosting": {
+          "validation": {
+            "overall": {
+              "mae": 2.4591263632313147,
+              "rmse": 6.79318513156928,
+              "smape_pct": 15.79716690549479
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 1.766569217774849,
+                "rmse": 5.368047712712778,
+                "smape_pct": 13.391039360323008
+              },
+              {
+                "horizon_step": 2,
+                "mae": 2.2419977410291274,
+                "rmse": 6.54137004295923,
+                "smape_pct": 14.769642234269662
+              },
+              {
+                "horizon_step": 3,
+                "mae": 2.4223747129860675,
+                "rmse": 6.615426146674362,
+                "smape_pct": 15.348870798210177
+              },
+              {
+                "horizon_step": 4,
+                "mae": 2.7833664488856393,
+                "rmse": 7.323187984004969,
+                "smape_pct": 16.943175413393885
+              },
+              {
+                "horizon_step": 5,
+                "mae": 3.0813236954808905,
+                "rmse": 7.857379812813352,
+                "smape_pct": 18.53310672127722
+              }
+            ]
+          },
+          "validation_skill_vs_persistence": {
+            "mae_delta": 0.7006101950267403,
+            "rmse_delta": -0.1261405562681075,
+            "mae_skill_pct": -39.840986832782754,
+            "rmse_skill_pct": 1.8230180505859712
+          },
+          "holdout_test": {
+            "overall": {
+              "mae": 5.578964511708109,
+              "rmse": 8.118204533999426,
+              "smape_pct": 14.232785918495603
+            },
+            "per_horizon": [
+              {
+                "horizon_step": 1,
+                "mae": 2.3366569365585836,
+                "rmse": 3.7281803340723596,
+                "smape_pct": 7.083848297564861
+              },
+              {
+                "horizon_step": 2,
+                "mae": 4.317254659953886,
+                "rmse": 6.106867793081848,
+                "smape_pct": 11.284734991439679
+              },
+              {
+                "horizon_step": 3,
+                "mae": 6.368938748718091,
+                "rmse": 8.523014137751543,
+                "smape_pct": 15.777568749450554
+              },
+              {
+                "horizon_step": 4,
+                "mae": 7.20925142578893,
+                "rmse": 9.732929678541632,
+                "smape_pct": 17.854693911614174
+              },
+              {
+                "horizon_step": 5,
+                "mae": 7.662720787521057,
+                "rmse": 10.533820357019136,
+                "smape_pct": 19.163083642408758
+              }
+            ]
+          },
+          "holdout_skill_vs_persistence": {
+            "mae_delta": 4.599549439744002,
+            "rmse_delta": 4.6213588148123925,
+            "mae_skill_pct": -469.62208070987924,
+            "rmse_skill_pct": -132.15792705566636
+          }
+        }
+      },
+      "uncertainty": {
+        "method": "empirical_validation_residual_quantiles",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "nominal_coverage_pct": 80.0,
+        "residual_lower_offsets": [
+          -0.8103976723164432,
+          -0.8613281056018046,
+          -0.8756457902803984,
+          -0.8612343261119667,
+          -0.9043773674474725
+        ],
+        "residual_upper_offsets": [
+          0.956358027879522,
+          0.9542059986294373,
+          1.0837143464282921,
+          1.0345234349195194,
+          1.0758789448359234
+        ],
+        "holdout_coverage_overall_pct": 70.78947368421052,
+        "holdout_coverage_per_horizon_pct": [
+          76.09649122807018,
+          69.07894736842105,
+          70.6140350877193,
+          67.98245614035088,
+          70.17543859649122
+        ]
+      },
+      "investigation_thresholds_3v_train": {
+        "p95": 5.233586547353796,
+        "p99": 5.796567244450074,
+        "source": "01-Start 3V recordings within training split only (not a failure limit)"
+      }
+    }
+  },
+  "limitations": [
+    "Short-horizon vibration trend forecasting only (0.5 s ahead), NOT Remaining Useful Life (RUL).",
+    "Does not forecast step-constant recording-level features (speed_rpm, Current, Voltage, temp_mot, temp_amb) at 100 ms resolution.",
+    "Vibration amplitudes remain in uncalibrated stored dataset units.",
+    "Single-motor dataset; Phase 4 holdout reflects distribution shift under 5V operation."
+  ]
+}

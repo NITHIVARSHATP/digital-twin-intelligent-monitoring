@@ -235,3 +235,119 @@ class ReadinessResponse(BaseModel):
     threshold: Optional[float] = None
     environment: dict[str, str] = Field(default_factory=dict)
     detail: str
+
+
+# ── Phase 12 Orchestration Schemas (Additive) ────────────────────────
+
+
+ProducerSourceType = Literal["historical_fair", "synthetic_controlled"]
+ProducerStatus = Literal["ready", "starting", "running", "paused", "stopped", "completed", "error"]
+
+
+class ScenarioInfoResponse(BaseModel):
+    scenario_id: str
+    name: str
+    description: str
+    data_mode: Literal["synthetic_controlled"] = "synthetic_controlled"
+
+
+class ReplayPhaseSummary(BaseModel):
+    phase: str
+    recordings: int
+    windows: int
+
+
+class ReplayCatalogResponse(BaseModel):
+    dataset_name: str
+    total_recordings: int
+    total_windows: int
+    window_duration_ms: int = 100
+    phases: list[ReplayPhaseSummary]
+    note: str
+
+
+class StartReplayRequest(BaseModel):
+    producer_id: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_.-]+$",
+    )
+    stream_id: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_.-]+$",
+    )
+    speed: float = Field(default=2.0, ge=0.5, le=20.0)
+    max_windows: Optional[int] = Field(default=None, ge=1, le=7540)
+
+
+class StartSimulationRequest(BaseModel):
+    producer_id: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_.-]+$",
+    )
+    stream_id: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+        pattern=r"^[A-Za-z0-9_.-]+$",
+    )
+    scenario: str = Field(..., min_length=1, max_length=64)
+    seed: int = Field(default=42, ge=0, le=2_147_483_647)
+    speed: float = Field(default=2.0, ge=0.5, le=20.0)
+    max_windows: Optional[int] = Field(default=None, ge=1, le=5000)
+
+
+class ProducerStatusResponse(BaseModel):
+    producer_id: str
+    stream_id: Optional[str] = None
+    source_type: ProducerSourceType
+    scenario_id: Optional[str] = None
+    seed: Optional[int] = None
+    producer_status: ProducerStatus
+    stream_status: Optional[Literal["active", "closed", "unknown"]] = None
+    speed: float
+    windows_enqueued: int
+    windows_submitted: int
+    max_windows: Optional[int] = None
+    last_error: Optional[str] = None
+    started_at: Optional[str] = None
+    updated_at: str
+
+
+# ── Phase 12 Forecasting Schemas (Additive) ──────────────────────────
+
+
+class ForecastPredictRequest(BaseModel):
+    feature: Literal["vibration_rms", "vibration_peak_abs"]
+    observations: list[float] = Field(..., min_length=1, max_length=250)
+
+
+class ForecastEarlyWarning(BaseModel):
+    threshold_value: float
+    threshold_type: Literal["3V_reference_investigation_threshold"]
+    is_failure_prediction: Literal[False] = False
+    median_crossing_step: Optional[int] = None
+    lower_bound_crossing_step: Optional[int] = None
+    uncertainty_only_overlap: bool
+    warning_level: Literal["none", "uncertainty_overlap", "median_crossing", "lower_bound_crossing"]
+    warning_message: str
+
+
+class ForecastResponse(BaseModel):
+    feature: str
+    model_name: str
+    beats_persistence_on_validation: bool
+    lookback_windows: int
+    horizon_steps: list[int]
+    last_observed_value: float
+    predicted: list[float]
+    lower_band: list[float]
+    upper_band: list[float]
+    unit_note: str
+    is_rul_prediction: Literal[False] = False
+    early_warning: ForecastEarlyWarning
