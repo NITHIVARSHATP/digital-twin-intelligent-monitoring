@@ -1,41 +1,36 @@
-# 1. Install deps
-pip install pandas numpy torch scikit-learn joblib streamlit openpyxl
+# Current F.A.I.R. Digital Twin project - run from repository root.
+# Python 3.12 is required; Python 3.12.6 was used for verification.
 
-# 2. Train the model (one-time)
-python motor_fault_project/app/02_train_model.py
+# Create the backend environment and install runtime + test dependencies:
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
 
-# 3. Start simulator in one terminal
-python motor_fault_project/app/08_synthetic_realtime_simulator.py
+# Terminal 1 - start the FastAPI backend from repository root:
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
 
-# 4. Start dashboard in another terminal
-streamlit run motor_fault_project/app/06_dashboard.py
+# Terminal 2 - verify backend health/readiness:
+Invoke-RestMethod -Uri http://127.0.0.1:8000/health
+Invoke-RestMethod -Uri http://127.0.0.1:8000/ready
 
+# Terminal 3 - install and start Vite from repository root:
+Set-Location .\frontend
+npm.cmd ci
+npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
+# Open http://127.0.0.1:5173/
 
+# Backend/API, Phase 7/8, forecasting, orchestration and stream/replay tests
+# (run from repository root with the Python environment active):
+python -m pytest backend/test_api.py backend/test_phase12_orchestration.py backend/test_orchestration.py predictive_maintenance/test_phase8.py forecasting/test_forecasting.py historical_replay/test_replay_engine.py stream_integration/test_phase10.py
 
+# Frontend tests and production build (run from frontend/):
+npm.cmd test
+npm.cmd run build
 
-# commands
-https://industrial-machineintelligence-default-rtdb.asia-southeast1.firebasedatabase.app
-
-
-
-
-
-
-
-
------------------------------
-1st terminal:
-
-$project = "C:\Users\NITHISHVARAN T P\OneDrive\Pictures\Screenshots\filez\FINAL_YEAR_PROJ\Project\Digital_Twin\digital-twin-intelligent-monitoring"
-
-Set-Location "$project\motor_fault_project\app"
-
-& "$project\.venv\Scripts\python.exe" -c "from web_dashboard.server import app; app.run(host='127.0.0.1', port=5050, debug=False, use_reloader=False)"
-
-
-
-
-
-2nd terminal:
-Start-Process "http://127.0.0.1:5050/"
-
+# Optional local settings; defaults already match the commands above:
+# MOTOR_TWIN_CORS_ORIGINS=http://127.0.0.1:5173
+# MOTOR_TWIN_LOOPBACK_URL=http://127.0.0.1:8000
+# MOTOR_TWIN_LOG_LEVEL=INFO
+# VITE_API_BASE_URL=http://127.0.0.1:8000
+# Do not put credentials or secrets in this file.

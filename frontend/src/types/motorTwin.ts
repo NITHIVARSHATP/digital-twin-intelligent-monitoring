@@ -116,6 +116,62 @@ export interface HistoryResponse {
   items: AssessmentResponse[];
 }
 
+export interface ForecastResponse {
+  feature: "vibration_rms" | "vibration_peak_abs";
+  model_name: string;
+  beats_persistence_on_validation: boolean;
+  lookback_windows: number;
+  horizon_steps: number[];
+  last_observed_value: number;
+  predicted: number[];
+  lower_band: number[];
+  upper_band: number[];
+  unit_note: string;
+  is_rul_prediction: false;
+  early_warning: { warning_level: string; warning_message: string; threshold_value: number };
+}
+
+export interface ScenarioInfoResponse { scenario_id: string; name: string; description: string; data_mode: "synthetic_controlled"; }
+export interface ProducerStatusResponse {
+  producer_id: string;
+  stream_id: string | null;
+  source_type: "historical_fair" | "synthetic_controlled";
+  scenario_id: string | null;
+  seed: number | null;
+  producer_status: "ready" | "starting" | "running" | "paused" | "stopped" | "completed" | "error";
+  stream_status: "active" | "closed" | "unknown" | null;
+  speed: number;
+  windows_enqueued: number;
+  windows_submitted: number;
+  max_windows: number | null;
+  last_error: string | null;
+  started_at: string | null;
+  updated_at: string;
+}
+export interface StartSimulationRequest { scenario: string; producer_id?: string; stream_id?: string; seed?: number; speed?: number; max_windows?: number; }
+
+export interface ReplayPhaseSummary {
+  phase: string;
+  recordings: number;
+  windows: number;
+}
+
+export interface ReplayCatalogResponse {
+  dataset_name: string;
+  total_recordings: number;
+  total_windows: number;
+  window_duration_ms: number;
+  phases: ReplayPhaseSummary[];
+  note: string;
+}
+
+export interface StartReplayRequest {
+  producer_id?: string;
+  stream_id?: string;
+  speed?: number;
+  max_windows?: number;
+}
+
 export interface HealthResponse {
   status: "ok";
   service: string;

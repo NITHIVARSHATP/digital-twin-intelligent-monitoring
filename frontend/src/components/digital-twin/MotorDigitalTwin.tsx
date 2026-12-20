@@ -10,6 +10,7 @@ interface MotorDigitalTwinProps {
   selectedStream: SessionStateResponse | null;
   assessment: AssessmentResponse | null;
   errorMessage: string | null;
+  technical: boolean;
   visualAnimationPaused: boolean;
   onToggleVisualAnimation: () => void;
 }
@@ -35,6 +36,7 @@ export function MotorDigitalTwin({
   selectedStream,
   assessment,
   errorMessage,
+  technical,
   visualAnimationPaused,
   onToggleVisualAnimation,
 }: MotorDigitalTwinProps) {
@@ -74,7 +76,9 @@ export function MotorDigitalTwin({
           )}
           {assessment && (
             <span className="regime-pill" data-testid="regime-badge">
-              Regime: {assessment.operating_regime.regime}
+              {technical
+                ? `Regime: ${assessment.operating_regime.regime}`
+                : `Operating condition: ${assessment.operating_regime.regime.replace(/_/g, " ").toLowerCase()}`}
             </span>
           )}
         </div>
@@ -144,9 +148,9 @@ export function MotorDigitalTwin({
 
       {assessment && (
         <>
-          <ProvenanceBadge assessment={assessment} />
-          <TelemetryCards assessment={assessment} />
-          <ExplanationPanel assessment={assessment} />
+          <ProvenanceBadge assessment={assessment} technical={technical} />
+          <TelemetryCards assessment={assessment} technical={technical} />
+          <ExplanationPanel assessment={assessment} technical={technical} />
         </>
       )}
     </div>

@@ -40,10 +40,13 @@ export function useMotorStream(
   const lastWindowCountRef = useRef<number>(0);
   const lastAdvanceAtRef = useRef<number>(Date.now());
   const hadNonZeroWindowsRef = useRef<boolean>(false);
+  const pollGenerationRef = useRef<number>(0);
 
-  const poll = useCallback(async () => {
+  const poll = useCallback(async (generation: number) => {
+    const isCurrent = () => generation === pollGenerationRef.current;
     try {
       const readiness = await apiClient.getReady();
+      if (!isCurrent()) return;
       if (!readiness.ready) {
         setLifecycleState("BACKEND_UNAVAILABLE");
         setErrorMessage(readiness.detail || "Assessment model is not ready.");
@@ -51,6 +54,7 @@ export function useMotorStream(
       }
 
       const streamList = await apiClient.listStreams();
+      if (!isCurrent()) return;
       setStreams(streamList);
 
       if (!streamId) {
@@ -62,6 +66,7 @@ export function useMotorStream(
       }
 
       const streamMeta = await apiClient.getStream(streamId);
+      if (!isCurrent()) return;
       setSelectedStream(streamMeta);
 
       if (streamMeta.windows_processed > 0) {
@@ -83,6 +88,7 @@ export function useMotorStream(
       }
 
       const statusRes = await apiClient.getMotorStatus(streamId);
+      if (!isCurrent()) return;
       setAssessment(statusRes.assessment);
       setErrorMessage(null);
 
@@ -101,6 +107,7 @@ export function useMotorStream(
         setLifecycleState("STREAM_ACTIVE_RECEIVING");
       }
     } catch (err) {
+      if (!isCurrent()) return;
       if (err instanceof MotorApiError) {
         if (err.statusCode === null || err.statusCode === 503) {
           setLifecycleState("BACKEND_UNAVAILABLE");
@@ -120,25 +127,38 @@ export function useMotorStream(
   }, [apiClient, staleThresholdMs, streamId]);
 
   useEffect(() => {
+    const generation = ++pollGenerationRef.current;
     lastWindowCountRef.current = 0;
     lastAdvanceAtRef.current = Date.now();
     hadNonZeroWindowsRef.current = false;
-    void poll();
+    setSelectedStream(null);
+    setAssessment(null);
+    setErrorMessage(null);
+    setLastUpdatedAtMs(null);
+    setLifecycleState("INITIAL_LOADING");
+    void poll(generation);
     const timer = window.setInterval(() => {
-      void poll();
+      void poll(generation);
     }, pollIntervalMs);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      if (pollGenerationRef.current === generation) pollGenerationRef.current += 1;
+    };
   }, [poll, pollIntervalMs]);
+
+  const refreshNow = useCallback(() => poll(pollGenerationRef.current), [poll]);
+  const currentSelectedStream = selectedStream?.stream_id === streamId ? selectedStream : null;
+  const currentAssessment = assessment?.stream_id === streamId ? assessment : null;
 
   return {
     lifecycleState,
     streams,
-    selectedStream,
-    assessment,
+    selectedStream: currentSelectedStream,
+    assessment: currentAssessment,
     errorMessage,
     lastUpdatedAtMs,
     visualAnimationPaused,
     setVisualAnimationPaused,
-    refreshNow: poll,
+    refreshNow,
   };
 }

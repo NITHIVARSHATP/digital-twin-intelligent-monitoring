@@ -3,6 +3,12 @@
 import type {
   HealthResponse,
   HistoryResponse,
+  ForecastResponse,
+  ProducerStatusResponse,
+  ReplayCatalogResponse,
+  ScenarioInfoResponse,
+  StartReplayRequest,
+  StartSimulationRequest,
   MotorStatusResponse,
   ReadinessResponse,
   SessionStateResponse,
@@ -79,6 +85,44 @@ export class MotorApiClient {
     return this.requestJson<HistoryResponse>(
       `/api/v1/streams/${encodeURIComponent(streamId)}/history?limit=${limit}`,
     );
+  }
+
+  getStreamForecast(streamId: string, feature: ForecastResponse["feature"]): Promise<ForecastResponse> {
+    return this.requestJson<ForecastResponse>(
+      `/api/v1/streams/${encodeURIComponent(streamId)}/forecast?feature=${encodeURIComponent(feature)}`,
+    );
+  }
+
+  getForecastInfo(): Promise<Record<string, unknown>> {
+    return this.requestJson<Record<string, unknown>>("/api/v1/forecast/info");
+  }
+
+  listScenarios(): Promise<ScenarioInfoResponse[]> {
+    return this.requestJson<ScenarioInfoResponse[]>("/api/v1/orchestration/scenarios");
+  }
+
+  listProducers(): Promise<ProducerStatusResponse[]> {
+    return this.requestJson<ProducerStatusResponse[]>("/api/v1/orchestration/producers");
+  }
+
+  getProducer(producerId: string): Promise<ProducerStatusResponse> {
+    return this.requestJson<ProducerStatusResponse>(`/api/v1/orchestration/producers/${encodeURIComponent(producerId)}`);
+  }
+
+  getReplayCatalog(): Promise<ReplayCatalogResponse> {
+    return this.requestJson<ReplayCatalogResponse>("/api/v1/orchestration/replay/catalog");
+  }
+
+  startReplay(body: StartReplayRequest): Promise<ProducerStatusResponse> {
+    return this.requestJson<ProducerStatusResponse>("/api/v1/orchestration/replay/start", { method: "POST", body: JSON.stringify(body) });
+  }
+
+  startSimulation(body: StartSimulationRequest): Promise<ProducerStatusResponse> {
+    return this.requestJson<ProducerStatusResponse>("/api/v1/orchestration/simulation/start", { method: "POST", body: JSON.stringify(body) });
+  }
+
+  producerAction(producerId: string, action: "pause" | "resume" | "stop" | "reset"): Promise<ProducerStatusResponse> {
+    return this.requestJson<ProducerStatusResponse>(`/api/v1/orchestration/producers/${encodeURIComponent(producerId)}/${action}`, { method: "POST" });
   }
 
   resetStream(streamId: string): Promise<SessionStateResponse> {

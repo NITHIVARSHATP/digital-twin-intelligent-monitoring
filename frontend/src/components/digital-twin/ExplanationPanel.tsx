@@ -2,11 +2,28 @@ import type { AssessmentResponse } from "../../types/motorTwin";
 
 interface ExplanationPanelProps {
   assessment: AssessmentResponse;
+  technical: boolean;
 }
 
-export function ExplanationPanel({ assessment }: ExplanationPanelProps) {
+export function ExplanationPanel({ assessment, technical }: ExplanationPanelProps) {
+  if (!technical) {
+    return (
+      <section className="panel-card twin-simple-explanation" aria-label="Condition summary and recommendations" data-testid="twin-simple-explanation">
+        <div className="panel-header">
+          <h3>Condition summary</h3>
+          <span className="panel-sub">Assessment of deviation from the 01-Start 3V reference; not a physical fault diagnosis</span>
+        </div>
+        <p className="summary-text">{assessment.plain_english_summary}</p>
+        <div className="rec-box">
+          <h4 className="sub-heading">Suggested next steps</h4>
+          {assessment.recommendations.length ? <ul className="rec-list">{assessment.recommendations.map((rec, idx) => <li key={idx}>{rec}</li>)}</ul> : <p className="summary-text">Continue routine monitoring.</p>}
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="panel-card" aria-label="Condition Explanations and Recommendations">
+    <section className="panel-card" aria-label="Condition Explanations and Recommendations" data-testid="twin-technical-explanation">
       <div className="panel-header">
         <h3>Condition Assessment &amp; Explainability</h3>
         <span className="panel-sub">

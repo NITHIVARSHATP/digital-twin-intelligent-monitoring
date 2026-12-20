@@ -101,6 +101,7 @@ describe("MotorDigitalTwin", () => {
         selectedStream={SAMPLE_STREAM}
         assessment={SAMPLE_ASSESSMENT}
         errorMessage={null}
+        technical={true}
         visualAnimationPaused={false}
         onToggleVisualAnimation={vi.fn()}
       />,
@@ -109,7 +110,32 @@ describe("MotorDigitalTwin", () => {
     expect(screen.getByTestId("motor-schematic-svg")).toBeInTheDocument();
     expect(screen.getByTestId("provenance-badge")).toHaveTextContent("HISTORICAL F.A.I.R. RECORDING");
     expect(screen.getByTestId("telemetry-grid").children).toHaveLength(13);
+    expect(screen.getByTestId("twin-technical-telemetry")).toHaveTextContent("Normality Score (IF)");
+    expect(screen.getByTestId("twin-technical-explanation")).toHaveTextContent("z = -0.45");
     expect(screen.getByTestId("visual-state-badge")).toHaveTextContent("WITHIN 3V REFERENCE");
+  });
+
+  it("keeps a concise status, key readings, plain-language summary and source in Simple View", () => {
+    render(
+      <MotorDigitalTwin
+        lifecycleState="STREAM_ACTIVE_RECEIVING"
+        selectedStream={SAMPLE_STREAM}
+        assessment={SAMPLE_ASSESSMENT}
+        errorMessage={null}
+        technical={false}
+        visualAnimationPaused={false}
+        onToggleVisualAnimation={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByTestId("motor-schematic-svg")).toBeInTheDocument();
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("HISTORICAL F.A.I.R. RECORDING");
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Recorded F.A.I.R. data");
+    expect(screen.getByTestId("twin-simple-telemetry")).toHaveTextContent("Vibration RMS");
+    expect(screen.getByTestId("twin-simple-telemetry")).not.toHaveTextContent("Normality Score (IF)");
+    expect(screen.getByTestId("twin-simple-explanation")).toHaveTextContent(SAMPLE_ASSESSMENT.plain_english_summary);
+    expect(screen.getByTestId("twin-simple-explanation")).not.toHaveTextContent("PROVISIONAL_WITHIN_REF_BASELINE");
+    expect(screen.queryByText(SAMPLE_ASSESSMENT.recording!)).not.toBeInTheDocument();
   });
 
   it("renders synthetic provenance, 5V regime banner, and stale telemetry state without false PAUSED", () => {
@@ -141,6 +167,7 @@ describe("MotorDigitalTwin", () => {
         selectedStream={{ ...SAMPLE_STREAM, data_mode: "synthetic_controlled" }}
         assessment={synth5v}
         errorMessage={null}
+        technical={false}
         visualAnimationPaused={false}
         onToggleVisualAnimation={vi.fn()}
       />,

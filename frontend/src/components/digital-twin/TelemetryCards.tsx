@@ -2,6 +2,7 @@ import type { AssessmentResponse, TelemetrySnapshot } from "../../types/motorTwi
 
 interface TelemetryCardsProps {
   assessment: AssessmentResponse;
+  technical: boolean;
 }
 
 interface ChannelDef {
@@ -29,11 +30,36 @@ const CHANNELS: ChannelDef[] = [
   { key: "vibration_band_power_16000_25600_hz", label: "Band Power 16–25.6 kHz", unit: "raw² (uncalibrated)", unverified: true, granularity: "100 ms window", digits: 4 },
 ];
 
-export function TelemetryCards({ assessment }: TelemetryCardsProps) {
+const SIMPLE_CHANNELS = CHANNELS.filter((channel) => ["speed_rpm", "Voltage", "vibration_rms", "vibration_peak_abs"].includes(channel.key));
+
+export function TelemetryCards({ assessment, technical }: TelemetryCardsProps) {
   const t = assessment.telemetry;
 
+  if (!technical) {
+    return (
+      <section className="panel-card" aria-label="Key telemetry readings" data-testid="twin-simple-telemetry">
+        <div className="panel-header">
+          <h3>Key telemetry</h3>
+          <span className="panel-sub">Vibration values use stored, uncalibrated dataset units</span>
+        </div>
+        {!t ? <p className="muted-note">Telemetry snapshot unavailable for this record.</p> : (
+          <div className="telemetry-grid twin-simple-grid">
+            {SIMPLE_CHANNELS.map((channel) => (
+              <div key={channel.key} className="telemetry-card">
+                <div className="telemetry-card-top"><span className="telemetry-label">{channel.label}</span></div>
+                <div className="telemetry-value mono">{t[channel.key].toFixed(channel.digits)}</div>
+                <div className={`telemetry-unit ${channel.unverified ? "unit-unverified" : ""}`}>{channel.unit}</div>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="twin-assessment-status">{assessment.persistence.alert_active ? "Persistent alert active" : assessment.is_anomalous ? "Transient deviation observed" : "Within reference baseline"}</p>
+      </section>
+    );
+  }
+
   return (
-    <section className="panel-card" aria-label="13-Feature Telemetry Panel">
+    <section className="panel-card" aria-label="13-Feature Telemetry Panel" data-testid="twin-technical-telemetry">
       <div className="panel-header">
         <h3>13-Channel Motor Telemetry</h3>
         <span className="panel-sub">
