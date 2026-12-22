@@ -10,6 +10,11 @@ vi.mock("../components/digital-twin", () => ({
 vi.mock("../components/dashboard/TelemetryTrends", () => ({
   TelemetryTrends: ({ technical }: { technical: boolean }) => <div data-testid="telemetry-view-mode">{technical ? "Technical" : "Simple"}</div>,
 }));
+vi.mock("../components/dashboard/AIIntelligence", () => ({ AIIntelligence: ({ technical }: { technical: boolean }) => <div data-testid="intelligence-view-mode">{technical ? "Technical" : "Simple"}</div> }));
+vi.mock("../components/dashboard/ExplainableInsights", () => ({ ExplainableInsights: ({ technical }: { technical: boolean }) => <div data-testid="insights-view-mode">{technical ? "Technical" : "Simple"}</div> }));
+vi.mock("../components/dashboard/ForecastingDashboard", () => ({ ForecastingDashboard: ({ technical }: { technical: boolean }) => <div data-testid="forecasting-view-mode">{technical ? "Technical" : "Simple"}</div> }));
+vi.mock("../components/dashboard/SimulationLab", () => ({ SimulationLab: ({ technical }: { technical: boolean }) => <div data-testid="simulation-view-mode">{technical ? "Technical" : "Simple"}</div> }));
+vi.mock("../components/dashboard/HistoricalReplay", () => ({ HistoricalReplay: ({ technical }: { technical: boolean }) => <div data-testid="replay-view-mode">{technical ? "Technical" : "Simple"}</div> }));
 
 describe("App global view mode", () => {
   beforeEach(() => {
@@ -26,19 +31,26 @@ describe("App global view mode", () => {
     });
   });
 
-  it("forwards the selected mode to Telemetry and Digital Twin across navigation", () => {
+  it("forwards the global mode to all seven child destinations and preserves it across navigation", () => {
     render(<App />);
     const navigation = within(screen.getByRole("navigation", { name: "Application sections" }));
-    fireEvent.click(navigation.getByRole("button", { name: /Telemetry & Trends/ }));
-    expect(screen.getByTestId("telemetry-view-mode")).toHaveTextContent("Simple");
-
     fireEvent.click(screen.getByRole("button", { name: "Technical" }));
-    expect(screen.getByTestId("telemetry-view-mode")).toHaveTextContent("Technical");
-
-    fireEvent.click(navigation.getByRole("button", { name: /Digital Twin/ }));
-    expect(screen.getByTestId("twin-view-mode")).toHaveTextContent("Technical");
-
+    const destinations = [
+      ["Digital Twin", "twin-view-mode"], ["Telemetry & Trends", "telemetry-view-mode"],
+      ["AI Intelligence", "intelligence-view-mode"], ["Explainable Insights", "insights-view-mode"],
+      ["Forecasting", "forecasting-view-mode"], ["Simulation Lab", "simulation-view-mode"],
+      ["Historical Replay", "replay-view-mode"],
+    ] as const;
+    for (const [label, testId] of destinations) {
+      fireEvent.click(navigation.getByRole("button", { name: new RegExp(label) }));
+      expect(screen.getByTestId(testId)).toHaveTextContent("Technical");
+    }
+    fireEvent.click(navigation.getByRole("button", { name: /Overview/ }));
+    expect(screen.getByRole("button", { name: "Technical" })).toHaveClass("mode-selected");
     fireEvent.click(screen.getByRole("button", { name: "Simple" }));
-    expect(screen.getByTestId("twin-view-mode")).toHaveTextContent("Simple");
+    fireEvent.click(navigation.getByRole("button", { name: /Historical Replay/ }));
+    expect(screen.getByTestId("replay-view-mode")).toHaveTextContent("Simple");
+    fireEvent.click(navigation.getByRole("button", { name: /Overview/ }));
+    expect(screen.getByRole("button", { name: "Simple" })).toHaveClass("mode-selected");
   });
 });
