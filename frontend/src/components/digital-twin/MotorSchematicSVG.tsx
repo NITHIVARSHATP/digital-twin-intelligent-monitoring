@@ -4,7 +4,7 @@
  * Component accuracy note:
  *  - Shaft rotation, rotor/armature motion, commutator + brush assembly,
  *    housing thermal indicator (temp_mot), and vibration overlay represent
- *    the brushed DC motor telemetry available in the F.A.I.R. dataset.
+ *    the brushed DC motor telemetry available in the recorded research dataset.
  *  - Stator field blocks, commutator segment count, and brush geometry are
  *    illustrative schematic representations (exact internal winding/pole
  *    geometry is not specified in the dataset documentation).
@@ -87,7 +87,7 @@ export function MotorSchematicSVG({
 
   const partDescriptions: Record<string, string> = {
     housing: `Motor Housing — Surface temp: ${tempMot != null ? tempMot.toFixed(1) + " °C" : "N/A"}`,
-    stator: "Illustrative Stator Field Representation (internal winding geometry not specified in F.A.I.R. docs)",
+    stator: "Illustrative Stator Field Representation (internal winding geometry is not specified in the dataset documentation)",
     armature: `Rotor / Armature Core — Speed: ${rpm != null ? rpm.toFixed(0) + " RPM" : "N/A"}`,
     commutator: "Illustrative Segmented Commutator & Carbon Brushes (brushed DC architecture)",
     shaft: `Drive Shaft & End-View Rotation Indicator (${degPerSec > 0 ? "Rotating" : "Stationary"})`,

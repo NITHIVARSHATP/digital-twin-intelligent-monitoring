@@ -108,11 +108,13 @@ describe("MotorDigitalTwin", () => {
     );
 
     expect(screen.getByTestId("motor-schematic-svg")).toBeInTheDocument();
-    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("HISTORICAL F.A.I.R. RECORDING");
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("HISTORICAL MOTOR DATA");
     expect(screen.getByTestId("telemetry-grid").children).toHaveLength(13);
     expect(screen.getByTestId("twin-technical-telemetry")).toHaveTextContent("Normality Score (IF)");
     expect(screen.getByTestId("twin-technical-explanation")).toHaveTextContent("z = -0.45");
     expect(screen.getByTestId("visual-state-badge")).toHaveTextContent("WITHIN 3V REFERENCE");
+    expect(screen.getByText("Illustrative schematic geometry; the drawing is not a calibrated physical model.")).toBeInTheDocument();
+    expect(screen.getByText(/Stream: hist_demo/)).toBeInTheDocument();
   });
 
   it("keeps a concise status, key readings, plain-language summary and source in Simple View", () => {
@@ -129,13 +131,15 @@ describe("MotorDigitalTwin", () => {
     );
 
     expect(screen.getByTestId("motor-schematic-svg")).toBeInTheDocument();
-    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("HISTORICAL F.A.I.R. RECORDING");
-    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Recorded F.A.I.R. data");
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("HISTORICAL MOTOR DATA");
+    expect(screen.getByTestId("provenance-badge")).toHaveTextContent("Recorded motor telemetry");
     expect(screen.getByTestId("twin-simple-telemetry")).toHaveTextContent("Vibration RMS");
     expect(screen.getByTestId("twin-simple-telemetry")).not.toHaveTextContent("Normality Score (IF)");
     expect(screen.getByTestId("twin-simple-explanation")).toHaveTextContent(SAMPLE_ASSESSMENT.plain_english_summary);
     expect(screen.getByTestId("twin-simple-explanation")).not.toHaveTextContent("PROVISIONAL_WITHIN_REF_BASELINE");
     expect(screen.queryByText(SAMPLE_ASSESSMENT.recording!)).not.toBeInTheDocument();
+    expect(screen.getByText("Illustrative schematic geometry; the drawing is not a calibrated physical model.")).toBeInTheDocument();
+    expect(screen.queryByText(/Stream: hist_demo/)).not.toBeInTheDocument();
   });
 
   it("renders synthetic provenance, 5V regime banner, and stale telemetry state without false PAUSED", () => {

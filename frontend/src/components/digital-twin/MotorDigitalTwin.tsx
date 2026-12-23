@@ -89,8 +89,9 @@ export function MotorDigitalTwin({
             className="btn-secondary"
             onClick={onToggleVisualAnimation}
             data-testid="toggle-local-anim-btn"
+            aria-label={visualAnimationPaused ? "Resume motor illustration animation" : "Pause motor illustration animation"}
           >
-            {visualAnimationPaused ? "Resume Local Visual Animation" : "Pause Local Visual Animation"}
+            {visualAnimationPaused ? "Resume animation" : "Pause animation"}
           </button>
         </div>
       </div>
@@ -123,11 +124,11 @@ export function MotorDigitalTwin({
       {/* Centerpiece Virtual Motor */}
       <section className="panel-card motor-centerpiece">
         <div className="panel-header">
-          <h2>2D Brushed DC Motor Digital Twin</h2>
+          <h2>Motor visualization</h2>
           <span className="panel-sub mono">
-            {selectedStream
+            {selectedStream && technical
               ? `Stream: ${selectedStream.stream_id} · Windows: ${selectedStream.windows_processed}`
-              : "Select or start a Phase 9 stream"}
+              : selectedStream ? "Selected stream visualization" : "Select or start a data stream"}
           </span>
         </div>
 
@@ -144,6 +145,7 @@ export function MotorDigitalTwin({
           isStale={isStale}
           localPaused={visualAnimationPaused}
         />
+        <p className="motor-calibration-note">Illustrative schematic geometry; the drawing is not a calibrated physical model.</p>
       </section>
 
       {assessment && (

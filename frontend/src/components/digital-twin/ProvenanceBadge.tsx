@@ -16,7 +16,7 @@ export function ProvenanceBadge({ assessment, technical }: ProvenanceBadgeProps)
       : "provenance-badge provenance-other";
 
   const title = isHistorical
-    ? "HISTORICAL F.A.I.R. RECORDING"
+    ? "HISTORICAL MOTOR DATA"
     : isSynthetic
       ? "CONTROLLED SYNTHETIC SIMULATION"
       : `DATA MODE: ${assessment.data_mode.toUpperCase()}`;
@@ -44,7 +44,7 @@ export function ProvenanceBadge({ assessment, technical }: ProvenanceBadgeProps)
             <span className="provenance-note">Synthetic deviation profile (not a verified physical fault)</span>
           </>
         )}
-        {isHistorical && !technical && <span>Recorded F.A.I.R. data</span>}
+        {isHistorical && !technical && <span>Recorded motor telemetry</span>}
         {isSynthetic && !technical && <span className="provenance-note">Synthetic software data; not a physical measurement</span>}
       </div>
     </div>
