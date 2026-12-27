@@ -42,3 +42,10 @@ __pycache__/
 venv/
 .venv/
 
+
+.mypy_cache/
+.venv-py312/
+__pycache__/
+*.py[cod]
+.env
+frontend/node_modules/
