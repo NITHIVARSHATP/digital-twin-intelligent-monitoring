@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rotoriq-motor-monitoring"
+version = "0.1.0"
+description = "RotorIQ intelligent motor monitoring and predictive maintenance prototype"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.118.0",
+    "uvicorn==0.37.0",
+    "pydantic==2.9.2",
+    "numpy==2.1.1",
+    "pandas==2.2.2",
+    "scikit-learn==1.5.2",
+    "joblib==1.4.2",
+    "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "backend*",
+    "controlled_simulation*",
+    "forecasting*",
+    "historical_replay*",
+    "predictive_maintenance*",
+    "stream_integration*",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "backend",
+    "forecasting",
+    "historical_replay",
+    "predictive_maintenance",
+    "stream_integration",
+]
+python_files = ["test_*.py"]
