@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rotoriq-motor-monitoring"
 version = "0.1.0"
-description = "RotorIQ intelligent motor monitoring and predictive maintenance prototype"
+description = "Digital Twin Motor Monitor"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [

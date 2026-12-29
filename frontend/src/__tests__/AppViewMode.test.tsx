@@ -33,7 +33,7 @@ describe("App global view mode", () => {
 
   it("keeps Overview provenance readable and reveals stream identifiers in Technical mode", () => {
     render(<App />);
-    expect(screen.getByText("RotorIQ")).toBeInTheDocument();
+    expect(screen.getByText("Digital Twin Motor Monitor")).toBeInTheDocument();
     expect(screen.getByText("INTELLIGENT MOTOR MONITORING")).toBeInTheDocument();
     expect(screen.getByText("See beyond the rotation.")).toBeInTheDocument();
     const provenance = within(document.querySelector(".overview-provenance") as HTMLElement);

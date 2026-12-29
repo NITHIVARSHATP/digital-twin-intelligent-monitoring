@@ -99,16 +99,7 @@ export function AIIntelligence({ streamId, assessment, technical }: Props) {
         : "Recorded comparison history is temporarily unavailable.";
 
   return <section className={`ai-workspace ${technical ? "ai-technical" : "ai-simple"}`}>
-    <header className="ai-intro">
-      <div>
-        <span className="section-kicker">{technical ? "PHASE 7 MODEL · PHASE 8 ASSESSMENT" : "VIBRATION MONITORING · SELECTED STREAM"}</span>
-        <h3>AI Intelligence</h3>
-        <p>{technical
-          ? "The Isolation Forest compares eight vibration inputs with the 01-Start 3V reference. A score below threshold is flagged; higher scores indicate more normal observations. This is statistical deviation evidence, not a physical fault diagnosis."
-          : "RotorIQ checks vibration readings against a 3V reference condition. A below-threshold result means the vibration differs from that reference; it does not confirm motor damage. Normal 5V operation can also differ from the 3V reference."}</p>
-      </div>
-      {technical && <span className={`model-status ${readiness?.ready ? "" : "model-status-unavailable"}`}>{readiness?.ready ? "MODEL READY" : "MODEL STATUS UNAVAILABLE"}</span>}
-    </header>
+    <header className="ai-compact-heading"><h3>Model assessment</h3>{technical && <span className={`model-status ${readiness?.ready ? "" : "model-status-unavailable"}`}>{readiness?.ready ? "MODEL READY" : "MODEL STATUS UNAVAILABLE"}</span>}</header>
 
     <section className="ai-current-grid" aria-label="Current assessment summary">
       <article className="ai-card ai-result-card">
@@ -124,7 +115,6 @@ export function AIIntelligence({ streamId, assessment, technical }: Props) {
           <div><span>Persistent alert</span><strong className={persistence?.alert_active ? "ai-status-active" : ""}>{alertLabel}</strong></div>
           <div><span>Operating condition</span><strong>{technical ? (regime ?? "Not supplied") : regimeLabel}</strong></div>
         </div>
-        {assessment?.recommendations?.length ? <div className="ai-next-step"><span>Suggested next step</span><p>{assessment.recommendations[0]}</p></div> : null}
       </article>
 
       <article className="ai-card score-card">
@@ -199,7 +189,7 @@ export function AIIntelligence({ streamId, assessment, technical }: Props) {
       </article>
     </section>
 
-    <article className="ai-card ai-recommendations"><span className="section-kicker">SUGGESTED NEXT STEPS · BACKEND</span>{assessment?.recommendations.length ? <ul>{assessment.recommendations.map((item, index) => <li key={index}>{item}</li>)}</ul> : <p>Select a stream with an assessment to see backend recommendations.</p>}</article>
+    <p className="ai-single-limit">A flagged result indicates deviation from the learned 01-Start 3V reference; it does not confirm a physical motor fault.</p>
   </section>;
 }
 

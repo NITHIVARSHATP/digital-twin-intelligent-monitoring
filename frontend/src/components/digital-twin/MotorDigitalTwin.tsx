@@ -1,9 +1,6 @@
 import { mapAssessmentToVisualState } from "../../utils/twinStateMapper";
 import type { AssessmentResponse, SessionStateResponse, StreamLifecycleState } from "../../types/motorTwin";
-import { ExplanationPanel } from "./ExplanationPanel";
 import { MotorSchematicSVG } from "./MotorSchematicSVG";
-import { ProvenanceBadge } from "./ProvenanceBadge";
-import { TelemetryCards } from "./TelemetryCards";
 
 interface MotorDigitalTwinProps {
   lifecycleState: StreamLifecycleState;
@@ -148,13 +145,6 @@ export function MotorDigitalTwin({
         <p className="motor-calibration-note">Illustrative schematic geometry; the drawing is not a calibrated physical model.</p>
       </section>
 
-      {assessment && (
-        <>
-          <ProvenanceBadge assessment={assessment} technical={technical} />
-          <TelemetryCards assessment={assessment} technical={technical} />
-          <ExplanationPanel assessment={assessment} technical={technical} />
-        </>
-      )}
     </div>
   );
 }
