@@ -421,6 +421,31 @@ button:disabled { cursor: not-allowed; }
 }
 @media (max-width: 430px) { .overview-navigation .quick-links { grid-template-columns: 1fr; } }
 
+/* Prominent, backend-driven Overview condition states and operator context */
+.overview-page .condition-summary { padding: 0; overflow: hidden; background: var(--color-surface); }
+.condition-hero { display: flex; align-items: center; gap: 17px; padding: 22px; border-left: 6px solid var(--color-status-normal); background: #E7F1E9; }
+.condition-hero-icon { display: grid; flex: 0 0 58px; width: 58px; height: 58px; place-items: center; border: 2px solid currentColor; border-radius: 50%; color: var(--color-status-normal); font: 700 32px/1 var(--display); }
+.condition-hero-kicker { display: block; margin-bottom: 5px; color: var(--color-status-normal); font: 600 10px var(--mono); letter-spacing: .11em; }
+.condition-hero h4 { margin: 0; color: #193B28; font: 700 clamp(19px, 2vw, 27px)/1.2 var(--display); letter-spacing: -.02em; }
+.condition-hero p { margin: 7px 0 0; color: #294A36; font-size: 13px; line-height: 1.5; }
+.condition-persistent { border-color: #C77B73 !important; }
+.condition-persistent .condition-hero { border-color: #A6322B; background: #F8E8E6; }
+.condition-persistent .condition-hero-icon { color: #A6322B; }
+.condition-persistent .condition-hero-kicker { color: #8C2924; }
+.condition-persistent .condition-hero h4 { color: #70221E; }
+.condition-persistent .condition-hero p { color: #592B28; }
+.condition-instantaneous .condition-hero { border-color: #946415; background: #F7F0DF; }
+.condition-instantaneous .condition-hero-icon, .condition-instantaneous .condition-hero-kicker { color: #795411; }
+.condition-instantaneous .condition-hero h4 { color: #543A0D; }
+.condition-instantaneous .condition-hero p { color: #594822; }
+.condition-alert-points { display: grid; gap: 8px; margin: 0; padding: 16px 24px 17px 48px; border-top: 1px solid #E7C6C2; color: #592B28; font-size: 13px; line-height: 1.45; }
+.condition-summary .recommendation { margin: 0 18px 18px; }
+.possible-causes { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--color-border); }
+.possible-causes h4 { margin: 0; color: var(--color-midnight-plum); font: 600 14px var(--display); }
+.possible-causes p { margin: 5px 0 8px; color: var(--color-muted-ink); font-size: 11px; line-height: 1.45; }
+.possible-causes ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; color: var(--color-plum-ink); font-size: 11px; line-height: 1.4; }
+@media (max-width: 600px) { .condition-hero { gap: 12px; padding: 16px; } .condition-hero-icon { flex-basis: 46px; width: 46px; height: 46px; font-size: 26px; } .condition-alert-points { padding: 13px 16px 14px 36px; font-size: 12px; } }
+
 /* RotorIQ wordmark */
 .brand-mark { width: 39px; height: 39px; padding: 0; display: grid; place-items: center; }
 .brand-mark svg { display: block; width: 34px; height: 34px; }
