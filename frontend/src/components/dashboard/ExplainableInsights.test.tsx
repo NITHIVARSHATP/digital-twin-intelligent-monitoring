@@ -29,8 +29,8 @@ const assessment = {
 describe("ExplainableInsights", () => {
   it("shows the backend explanation and actual shifted feature for an instantaneous deviation", () => {
     render(<ExplainableInsights streamId="stream-1" assessment={assessment} technical={false} />);
-    expect(screen.getByRole("heading", { name: "Vibration Deviation Observed" })).toBeInTheDocument();
-    expect(screen.getByText(assessment.plain_english_summary)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vibration Difference Observed" })).toBeInTheDocument();
+    expect(screen.getByText(/looks different from the reference pattern/i)).toBeInTheDocument();
     expect(screen.getByText("Vibration RMS")).toBeInTheDocument();
     expect(screen.getByText("Above 3V reference")).toBeInTheDocument();
     expect(screen.getByText(/not identified causes/i)).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe("ExplainableInsights", () => {
   it("uses the backend persistent alert state and does not infer it from one anomaly", () => {
     const persistent = { ...assessment, persistence: { ...assessment.persistence, alert_active: true } } as AssessmentResponse;
     const { rerender } = render(<ExplainableInsights streamId="stream-1" assessment={assessment} technical={false} />);
-    expect(screen.getByRole("heading", { name: "Vibration Deviation Observed" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Vibration Difference Observed" })).toBeInTheDocument();
     rerender(<ExplainableInsights streamId="stream-1" assessment={persistent} technical={false} />);
     expect(screen.getByRole("heading", { name: "Persistent Anomaly Alert" })).toBeInTheDocument();
   });
@@ -51,5 +51,10 @@ describe("ExplainableInsights", () => {
     expect(screen.getByText(normal.plain_english_summary)).toBeInTheDocument();
     rerender(<ExplainableInsights streamId={null} assessment={null} technical={false} />);
     expect(screen.getByRole("heading", { name: "Waiting for Assessment" })).toBeInTheDocument();
+  });
+
+  it("keeps the backend wording available in Technical View", () => {
+    render(<ExplainableInsights streamId="stream-1" assessment={assessment} technical />);
+    expect(screen.getByText(assessment.plain_english_summary)).toBeInTheDocument();
   });
 });

@@ -507,6 +507,7 @@ button:disabled { cursor: not-allowed; }
 .current-condition-deviation { border-color: #DFC38F; border-left-color: var(--color-status-warning); background: #F7F0DF; }
 .current-condition-deviation h4,.current-condition-deviation p,.current-condition-deviation .current-condition-icon { color: #684713; }
 .current-condition-context { margin: 14px 0 0; color: var(--color-plum-ink); font: 500 13px var(--mono); }
+.current-condition-backend-detail { margin: 12px 0 0; padding: 10px 12px; border-left: 2px solid var(--color-accent); color: var(--color-muted-ink); font-size: 13px; line-height: 1.5; }
 .current-condition-limit { margin: 12px 0 0; color: var(--color-muted-ink); font-size: 12px; }
 .insight-evidence-summary { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--color-accent); background: var(--color-surface-soft); }
 .insight-evidence-summary h4 { margin: 0; color: var(--color-midnight-plum); font: 600 16px/1.35 var(--display); }
