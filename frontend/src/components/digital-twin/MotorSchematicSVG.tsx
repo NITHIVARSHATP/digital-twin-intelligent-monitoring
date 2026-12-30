@@ -21,6 +21,8 @@ interface MotorSchematicSVGProps {
   vibrationRms: number | null | undefined;
   regime: string;
   accentColor: string;
+  persistentAlert?: boolean;
+  tone?: "alert" | "watch" | "normal" | "neutral";
   visualStateLabel: string;
   shouldAnimate: boolean;
   isStale: boolean;
@@ -35,6 +37,8 @@ export function MotorSchematicSVG({
   vibrationRms,
   regime,
   accentColor,
+  persistentAlert = false,
+  tone = "neutral",
   visualStateLabel,
   shouldAnimate,
   isStale,
@@ -94,10 +98,11 @@ export function MotorSchematicSVG({
   };
 
   return (
-    <div className="schematic-wrapper">
+    <div className={`schematic-wrapper${persistentAlert ? " schematic-alert" : ""}`}>
+      {persistentAlert && <div className="schematic-alert-label" role="status"><span aria-hidden="true">⚠</span> Persistent deviation active</div>}
       <svg
         viewBox="0 0 560 280"
-        className="motor-svg"
+        className={`motor-svg motor-svg-${tone}`}
         role="img"
         aria-label={`2D Brushed DC Motor Digital Twin: ${visualStateLabel}`}
         data-testid="motor-schematic-svg"

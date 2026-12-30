@@ -529,6 +529,11 @@ button:disabled { cursor: not-allowed; }
 .current-condition-waiting h4, .current-condition-waiting p, .current-condition-waiting .current-condition-icon { color: var(--color-plum-ink); }
 .insight-start-button { margin-top: 14px; padding: 10px 16px; border: 1px solid var(--color-accent); border-radius: 8px; background: var(--color-midnight-plum); color: var(--color-surface); font-size: 14px; cursor: pointer; }
 
+.motor-svg.motor-svg-alert { background: radial-gradient(ellipse at center, #46242b 0%, #291b25 65%, #211820 100%); border: 3px solid #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, .18), 0 0 22px rgba(239, 68, 68, .24); }
+.motor-svg.motor-svg-normal { background: radial-gradient(ellipse at center, #203c34 0%, #1d2928 65%, #211b28 100%); border: 2px solid #27966d; }
+.motor-svg.motor-svg-watch { background: radial-gradient(ellipse at center, #49351f 0%, #30271f 65%, #211b28 100%); border: 2px solid #d99a29; box-shadow: 0 0 12px rgba(217, 154, 41, .2); }
+.schematic-alert-label { display: flex; align-items: center; gap: 8px; align-self: center; padding: 6px 12px; border: 1px solid #d99b94; border-radius: 6px; background: #f8e8e6; color: #842d28; font-size: 13px; font-weight: 700; }
+
 .insight-story { max-width: 1100px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: clamp(20px, 3vw, 36px); }
 .insight-story-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--color-border); }
 .insight-story h3, .insight-story h4 { color: var(--color-midnight-plum); margin: 0; }

@@ -39,6 +39,8 @@ export function MotorDigitalTwin({
 }: MotorDigitalTwinProps) {
   const lifecycleBadge = LIFECYCLE_LABELS[lifecycleState];
   const visual = assessment ? mapAssessmentToVisualState(assessment) : null;
+  const persistentAlert = assessment?.persistence.alert_active === true;
+  const schematicTone = persistentAlert ? "alert" : assessment?.is_anomalous ? "watch" : assessment ? "normal" : "neutral";
 
   const shouldAnimate =
     lifecycleState === "STREAM_ACTIVE_RECEIVING" || lifecycleState === "STREAM_CLOSED";
@@ -136,7 +138,9 @@ export function MotorDigitalTwin({
           tempMot={tempMot}
           vibrationRms={vibRms}
           regime={assessment?.operating_regime.regime ?? "NO_DATA"}
-          accentColor={visual?.accentColor ?? "#64748B"}
+          accentColor={persistentAlert ? "#EF4444" : schematicTone === "watch" ? "#F59E0B" : schematicTone === "normal" ? "#10B981" : "#64748B"}
+          persistentAlert={persistentAlert}
+          tone={schematicTone}
           visualStateLabel={visual?.label ?? lifecycleBadge.text}
           shouldAnimate={shouldAnimate && lifecycleState !== "STREAM_CLOSED"}
           isStale={isStale}
