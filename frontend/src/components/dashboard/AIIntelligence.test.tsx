@@ -58,12 +58,12 @@ describe("AIIntelligence presentation modes", () => {
       await Promise.resolve();
     });
     expect(screen.getByRole("heading", { name: "Vibration pattern" })).toBeInTheDocument();
-    expect(screen.getByText(/means the vibration differs from that reference/i)).toBeInTheDocument();
-    expect(screen.getByText(/normal 5V operation can also differ/i)).toBeInTheDocument();
+    expect(screen.getByText(/statistically different from the selected reference/i)).toBeInTheDocument();
+    expect(screen.getByText(/validation run flagged normal 5V operation/i)).toBeInTheDocument();
     expect(screen.getByText("Below the 3V reference")).toBeInTheDocument();
     expect(screen.getByText(/This is 5V operation compared with a 3V reference/i)).toBeInTheDocument();
     expect(screen.getAllByText("Persistent alert active").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Compare readings with an appropriate operating reference.").length).toBeGreaterThan(0);
+    expect(screen.getByText(/The backend persistence monitor has activated an alert/i)).toBeInTheDocument();
     expect(screen.queryByText("G3_VIB_ONLY_8_LOG")).not.toBeInTheDocument();
     expect(screen.queryByText("Normality score", { exact: true })).not.toBeInTheDocument();
     expect(await screen.findByRole("img", { name: /Recorded Isolation Forest scores/i })).toBeInTheDocument();

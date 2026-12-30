@@ -48,7 +48,7 @@ describe("ExplainableInsights", () => {
     const normal = { ...assessment, is_anomalous: false, persistence: { ...assessment.persistence, alert_active: false }, plain_english_summary: "No persistent vibration deviation relative to the reference." } as AssessmentResponse;
     const { rerender } = render(<ExplainableInsights streamId="stream-1" assessment={normal} technical={false} />);
     expect(screen.getByRole("heading", { name: "Normal Operation" })).toBeInTheDocument();
-    expect(screen.getByText(normal.plain_english_summary)).toBeInTheDocument();
+    expect(screen.getByText(/latest vibration reading is consistent with the reference pattern/i)).toBeInTheDocument();
     rerender(<ExplainableInsights streamId={null} assessment={null} technical={false} />);
     expect(screen.getByRole("heading", { name: "Waiting for Assessment" })).toBeInTheDocument();
   });

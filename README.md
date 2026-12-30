@@ -126,7 +126,7 @@ No secret is required for local operation. All settings below are optional; defa
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `MOTOR_TWIN_CORS_ORIGINS` | localhost/127.0.0.1 ports 5173 and 3000 | Comma-separated allowed browser origins. Set only if using a different frontend address. |
+| `MOTOR_TWIN_CORS_ORIGINS` | Empty (no browser origins allowed) | Comma-separated allowed browser origins. Set this for the Vite address before starting the backend. |
 | `MOTOR_TWIN_LOOPBACK_URL` | `http://127.0.0.1:8000` | Backend URL used by simulation/replay bridges to submit windows. |
 | `MOTOR_TWIN_LOG_LEVEL` | `INFO` | Backend log level. |
 | `VITE_API_BASE_URL` | `http://127.0.0.1:8000` | Frontend API base URL. Set before starting Vite only if the API uses a different address. |
@@ -135,13 +135,14 @@ The model, training-data and forecast-bundle paths are defined in `backend/confi
 
 `requirements.txt` pins the active runtime packages and their required dependency closure from the verified Python 3.12.6 environment. `requirements-dev.txt` includes that runtime set plus pytest and its test-runner dependencies. It is a project-specific set, not a freeze of unrelated packages from the developer environment.
 
-When using a non-default local address, set optional values in the same PowerShell window before starting the relevant process. For example:
+Before starting the backend, allow the exact Vite origin in CORS. For the documented ports, set these values in the backend PowerShell window:
 
 ```powershell
-$env:VITE_API_BASE_URL = "http://127.0.0.1:8000"
 $env:MOTOR_TWIN_LOOPBACK_URL = "http://127.0.0.1:8000"
-$env:MOTOR_TWIN_CORS_ORIGINS = "http://127.0.0.1:5173"
+$env:MOTOR_TWIN_CORS_ORIGINS = "http://127.0.0.1:5173,http://localhost:5173"
 ```
+
+If FastAPI uses port `8010`, set `MOTOR_TWIN_LOOPBACK_URL` to `http://127.0.0.1:8010` and set `VITE_API_BASE_URL` to that same URL before starting Vite. Keep the CORS origins set to the frontend's actual address, such as `http://127.0.0.1:5173`.
 
 These values are session-local and contain no credentials. The defaults do not require setting them.
 

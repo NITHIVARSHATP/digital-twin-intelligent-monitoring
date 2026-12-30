@@ -1,50 +1,57 @@
 import type { AssessmentResponse } from "../../types/motorTwin";
 
-interface Props { streamId: string | null; assessment: AssessmentResponse | null; technical: boolean; }
+interface Props {
+  streamId: string | null;
+  assessment: AssessmentResponse | null;
+  technical: boolean;
+  onOpenSimulation?: () => void;
+}
 
 const featureLabels: Record<string, string> = {
-  vibration_rms: "Vibration RMS",
-  vibration_peak_abs: "Peak vibration",
-  crest_factor: "Crest factor",
-  dominant_frequency_hz: "Dominant frequency",
-  band_power_0_4khz: "0–4 kHz band power",
-  band_power_4_8khz: "4–8 kHz band power",
-  band_power_8_16khz: "8–16 kHz band power",
-  band_power_16_25_6khz: "16–25.6 kHz band power",
+  vibration_rms: "Overall vibration",
+  vibration_peak_abs: "Largest vibration peaks",
+  vibration_crest_factor: "Peak size compared with overall vibration",
+  vibration_dominant_frequency_hz: "Main vibration frequency",
+  vibration_band_power_0_4000_hz: "Vibration in the 0–4 kHz range",
+  vibration_band_power_4000_8000_hz: "Vibration in the 4–8 kHz range",
+  vibration_band_power_8000_16000_hz: "Vibration in the 8–16 kHz range",
+  vibration_band_power_16000_25600_hz: "Vibration in the 16–25.6 kHz range",
 };
 
-export function ExplainableInsights({ assessment, technical }: Props) {
+export function ExplainableInsights({ assessment, technical, onOpenSimulation }: Props) {
   const persistent = assessment?.persistence.alert_active ?? false;
   const anomalous = assessment?.is_anomalous ?? false;
+  const differences = assessment?.vibration_deviations ?? [];
+  const status = !assessment ? "No reading available" : persistent ? "Repeated deviation" : anomalous ? "Current deviation" : "Within reference";
   const explanation = !assessment
-    ? "Waiting for a backend assessment from the selected stream."
+    ? "An explanation appears when a stream sends a new assessment."
     : persistent
-      ? "Several vibration readings have looked different from the reference pattern. The alert was raised because the backend saw a repeated pattern, not just one unusual reading."
+      ? "The system saw unusual vibration readings repeatedly. This met the rule for keeping an alert active."
       : anomalous
-        ? "This vibration reading looks different from the reference pattern. One unusual reading alone has not activated a persistent alert."
-        : "The latest vibration reading is consistent with the reference pattern learned by the system. No persistent alert is active.";
-  const shiftedFeatures = assessment?.vibration_deviations ?? [];
-  const voltage = assessment?.telemetry?.Voltage;
-  const speed = assessment?.telemetry?.speed_rpm;
+        ? "The latest reading differs from the reference. The system has not activated a persistent alert."
+        : "The latest reading is within the model’s reference behaviour. No persistent alert is active.";
 
-  return <section className="insights-workspace minimal-insights">
-    <section className="insight-section current-condition-section" aria-labelledby="current-condition-title">
-      <header className="insight-section-title"><div><span className="section-kicker">LATEST BACKEND ASSESSMENT</span><h3 id="current-condition-title">Current Condition</h3></div></header>
-      <div className={`current-condition-live ${persistent ? "current-condition-alert" : anomalous ? "current-condition-deviation" : "current-condition-normal"}`} role="status" aria-live="polite">
-        <span className="current-condition-icon" aria-hidden="true">{persistent ? "!" : anomalous ? "△" : assessment ? "✓" : "·"}</span>
-        <div><h4>{persistent ? "Persistent Anomaly Alert" : anomalous ? "Vibration Difference Observed" : assessment ? "Normal Operation" : "Waiting for Assessment"}</h4><p>{explanation}</p></div>
+  return <section className="insight-story" aria-label="Explanation of the current assessment">
+    <header className="insight-story-header">
+      <div><span className="section-kicker">ASSESSMENT EXPLAINER</span><h3>Understanding the result</h3><p>Follow the reasoning behind the latest assessment.</p></div>
+      <span className={`insight-result ${!assessment ? "insight-result-empty" : persistent ? "insight-result-alert" : anomalous ? "insight-result-watch" : "insight-result-normal"}`}>{status}</span>
+    </header>
+    {!assessment ? <div className="insight-story-empty"><h4>Start with a reading</h4><p>Select an active stream above or start a simulation to see how the system explains it.</p>{onOpenSimulation && <button className="insight-start-button" onClick={onOpenSimulation}>Open Simulation Lab →</button>}</div> : <>
+      <ol className="insight-story-steps">
+        <li><span className="insight-step-number" aria-hidden="true">01</span><div><h4>What did the system notice?</h4><p>{explanation}</p></div></li>
+        <li><span className="insight-step-number" aria-hidden="true">02</span><div><h4>What was compared?</h4><p>The model compares vibration patterns with its 3 V reference. A change in operating voltage can also change the readings.</p>
+          {(anomalous || persistent) && differences.length > 0 && <ul className="insight-story-evidence">{differences.slice(0, technical ? 4 : 2).map((item) => <li key={item.feature}>
+            <span>{featureLabels[item.feature] ?? (technical ? item.feature : "Vibration measurement")}</span>
+            <strong>{technical ? item.direction : item.direction.startsWith("Above") ? "Higher than reference" : item.direction.startsWith("Below") ? "Lower than reference" : "At reference level"}</strong>
+          </li>)}</ul>}
+        </div></li>
+        <li><span className="insight-step-number" aria-hidden="true">03</span><div><h4>What does it mean?</h4><p>{persistent || anomalous ? "The readings deserve attention. Check whether speed, supply voltage or load has changed. If the difference continues, follow your site’s safe inspection procedure or contact maintenance." : "Continue routine monitoring. The current assessment does not call for an anomaly-based alert."}</p></div></li>
+      </ol>
+      <div className="insight-story-note"><strong>Keep in mind</strong><p>An unusual vibration pattern does not identify a broken motor part.</p>
+        {assessment.data_mode === "synthetic_controlled" && <p>This stream is a software simulation, not a physical motor measurement.</p>}
+        {assessment.data_mode === "historical_fair" && <p>These readings come from a recorded motor dataset.</p>}
       </div>
-      {technical && assessment?.plain_english_summary && <p className="current-condition-backend-detail"><strong>Backend assessment:</strong> {assessment.plain_english_summary}</p>}
-      {assessment && anomalous && shiftedFeatures.length > 0 && <div className="insight-evidence-summary">
-        <h4>Observed vibration differences</h4>
-        <p>These are measurements the backend reports as shifted from the reference; they are evidence of statistical deviation, not identified causes.</p>
-        <ul>{shiftedFeatures.slice(0, 4).map((item) => <li key={item.feature}>
-          <span>{featureLabels[item.feature] ?? item.feature.replace(/_/g, " ")}</span>
-          <span>{item.direction}</span>
-        </li>)}</ul>
-      </div>}
-      {(voltage != null || speed != null) && <p className="current-condition-context">{voltage != null ? `Voltage ${voltage.toFixed(2)} V` : ""}{voltage != null && speed != null ? " · " : ""}{speed != null ? `Speed ${speed.toFixed(0)} rpm` : ""}</p>}
-      <p className="current-condition-limit">A deviation from the learned reference does not independently confirm a physical motor fault.</p>
-    </section>
+      {technical && <div className="insight-story-technical"><h4>Assessment details</h4><p>{assessment.plain_english_summary}</p><dl><div><dt>Decision score</dt><dd>{assessment.normality_score}</dd></div><div><dt>Threshold</dt><dd>{assessment.threshold}</dd></div><div><dt>Persistence state</dt><dd>{assessment.persistence.persistence_state}</dd></div><div><dt>Stream</dt><dd>{assessment.stream_id}</dd></div></dl></div>}
+    </>}
   </section>;
 }

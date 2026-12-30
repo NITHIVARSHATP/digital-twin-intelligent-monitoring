@@ -516,3 +516,37 @@ button:disabled { cursor: not-allowed; }
 .insight-evidence-summary li { display: flex; justify-content: space-between; gap: 16px; color: var(--color-plum-ink); font-size: 14px; }
 .insight-evidence-summary li span:last-child { color: var(--color-muted-ink); text-align: right; }
 @media (max-width: 600px) { .insight-evidence-summary li { align-items: flex-start; flex-direction: column; gap: 2px; } .current-condition-section { padding: 16px; } }
+
+.simulation-run-context { display: grid; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--color-border-strong); }
+.simulation-run-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--color-muted-ink); font-size: 13px; }
+.simulation-run-status .producer-state { font-size: 11px; }
+.simulation-run-context .follow-stream-button { width: fit-content; max-width: 100%; }
+.scenario-guide { margin-top: 16px; padding: 16px; border-left: 3px solid var(--color-accent); background: var(--color-surface-soft); border-radius: 0 8px 8px 0; }
+.scenario-guide strong { display: block; color: var(--color-midnight-plum); font-size: 15px; }
+.scenario-guide p { margin: 4px 0 12px; color: var(--color-muted-ink); font-size: 15px; line-height: 1.55; }
+.scenario-guide p:last-child { margin-bottom: 0; }
+.current-condition-waiting { background: var(--color-surface-soft); border-color: var(--color-border); border-left-color: var(--color-accent); }
+.current-condition-waiting h4, .current-condition-waiting p, .current-condition-waiting .current-condition-icon { color: var(--color-plum-ink); }
+.insight-start-button { margin-top: 14px; padding: 10px 16px; border: 1px solid var(--color-accent); border-radius: 8px; background: var(--color-midnight-plum); color: var(--color-surface); font-size: 14px; cursor: pointer; }
+
+.insight-story { max-width: 1100px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: clamp(20px, 3vw, 36px); }
+.insight-story-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--color-border); }
+.insight-story h3, .insight-story h4 { color: var(--color-midnight-plum); margin: 0; }
+.insight-story h3 { font: 600 clamp(24px, 2.5vw, 32px)/1.2 var(--display); margin-top: 6px; }
+.insight-story h4 { font: 600 19px/1.35 var(--display); }
+.insight-story p { color: var(--color-muted-ink); font-size: 15px; line-height: 1.6; margin: 6px 0 0; }
+.insight-result { padding: 7px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--color-surface-soft); color: var(--color-plum-ink); }
+.insight-result-alert { background: #f8e8e6; color: #842d28; }
+.insight-result-watch { background: #f7f0df; color: #684713; }
+.insight-result-normal { background: #e7f1e9; color: #193b28; }
+.insight-story-steps { padding: 0; margin: 22px 0; list-style: none; display: grid; gap: 0; }
+.insight-story-steps > li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--color-border); }
+.insight-step-number { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-surface-soft); color: var(--color-accent); font: 600 13px var(--mono); }
+.insight-story-evidence { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.insight-story-evidence li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 9px 12px; background: var(--color-surface-soft); border-radius: 6px; font-size: 14px; color: var(--color-plum-ink); }
+.insight-story-evidence strong { font-weight: 500; color: var(--color-muted-ink); }
+.insight-story-note { border-left: 3px solid var(--color-accent); padding: 10px 16px; background: var(--color-surface-soft); color: var(--color-plum-ink); }
+.insight-story-empty, .insight-story-technical { margin-top: 20px; }
+.insight-story-technical dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.insight-story-technical dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .insight-story-header { flex-direction: column; } .insight-story-steps > li { grid-template-columns: 30px minmax(0, 1fr); gap: 10px; } .insight-step-number { width: 30px; height: 30px; } }

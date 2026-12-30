@@ -38,9 +38,9 @@ export class MotorApiClient {
         headers: { "Content-Type": "application/json" },
         ...init,
       });
-    } catch (err) {
+    } catch {
       throw new MotorApiError(
-        err instanceof Error ? err.message : "Unable to reach backend server.",
+        `Could not reach the backend at ${this.baseUrl}. Check that FastAPI is running and allows this frontend address in CORS.`,
         null,
       );
     }

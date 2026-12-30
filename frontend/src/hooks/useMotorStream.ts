@@ -69,6 +69,16 @@ export function useMotorStream(
       if (!isCurrent()) return;
       setSelectedStream(streamMeta);
 
+      // A closed stream has no current telemetry. Do not present its final
+      // assessment as a live condition after the producer has stopped.
+      if (streamMeta.status === "closed") {
+        setAssessment(null);
+        setLastUpdatedAtMs(null);
+        setErrorMessage(null);
+        setLifecycleState("STREAM_CLOSED");
+        return;
+      }
+
       if (streamMeta.windows_processed > 0) {
         hadNonZeroWindowsRef.current = true;
       }
@@ -77,9 +87,7 @@ export function useMotorStream(
         setAssessment(null);
         setErrorMessage(null);
         setLifecycleState(
-          streamMeta.status === "closed"
-            ? "STREAM_CLOSED"
-            : hadNonZeroWindowsRef.current
+          hadNonZeroWindowsRef.current
               ? "STREAM_RESET"
               : "STREAM_EMPTY",
         );
@@ -89,6 +97,13 @@ export function useMotorStream(
 
       const statusRes = await apiClient.getMotorStatus(streamId);
       if (!isCurrent()) return;
+      if (statusRes.stream_status === "closed") {
+        setAssessment(null);
+        setLastUpdatedAtMs(null);
+        setErrorMessage(null);
+        setLifecycleState("STREAM_CLOSED");
+        return;
+      }
       setAssessment(statusRes.assessment);
       setErrorMessage(null);
 
@@ -99,9 +114,7 @@ export function useMotorStream(
         setLastUpdatedAtMs(now);
       }
 
-      if (statusRes.stream_status === "closed" || streamMeta.status === "closed") {
-        setLifecycleState("STREAM_CLOSED");
-      } else if (now - lastAdvanceAtRef.current > staleThresholdMs) {
+      if (now - lastAdvanceAtRef.current > staleThresholdMs) {
         setLifecycleState("STREAM_ACTIVE_STALE");
       } else {
         setLifecycleState("STREAM_ACTIVE_RECEIVING");
